@@ -253,6 +253,10 @@ async function appel(url,opt,ms){const c=new AbortController,t=setTimeout(()=>c.
 async function charger(j){let e='reseau';for(let i=0;i<3;i++){try{const o=await appel(API+'?i='+encodeURIComponent(j)+'&t='+Date.now(),{},15000);if(o.ok||o.e=='inconnu')return o;e=o.e||'erreur'}catch{e='reseau'}if(i<2)await att(900*(i+1))}return{ok:false,e}}
 // envoi : trois essais, toujours avec le même numéro d'envoi, pour ne jamais enregistrer deux fois la même réponse
 async function poster(corps){let e='reseau';for(let i=0;i<3;i++){if(navigator.onLine===false)return{ok:false,e:'horsligne'};try{const o=await appel(API,{method:'POST',body:JSON.stringify(corps)},25000);if(o.ok)return o;e=o.e||'erreur';if(e!='erreur'&&e!='indisponible')break}catch{e='reseau'}if(i<2)await att(1500*(i+1))}return{ok:false,e}}
+// second temps : les mails partent une fois la confirmation affichée. La phrase sur le mail s'ajoute quand le service dit qu'il est parti
+async function suite(id,recu,le){for(let i=0;i<2;i++){try{const o=await appel(API,{method:'POST',body:JSON.stringify({i:id,fin:recu}),...(i?{}:{keepalive:true})},30000);
+  if(o.ok&&o.m){const c=lire('am-i-'+id);if(c?.rep?.recu==recu){c.rep.cm=1;ecrire('am-i-'+id,c)}const x=S.r[id];if(x&&x.le==le&&!x.cm){x.cm=1;save();if(cur==id&&!edit[id])carton()}}
+  if(o.ok||o.e=='inconnu')return}catch{}await att(3000)}}
 const ERR={reseau:"Votre réponse n'est pas partie : la connexion a été coupée. Elle reste gardée sur cet appareil. Réessayez dans un instant ; si ça ne passe toujours pas, écrivez-nous directement.",horsligne:"Vous n'êtes pas connecté à Internet. Votre réponse reste gardée sur cet appareil : renvoyez-la dès que la connexion revient.",erreur:"L'enregistrement n'a pas fonctionné de notre côté. Votre réponse reste gardée sur cet appareil : réessayez dans quelques minutes, ou écrivez-nous directement.",trop:"Trop de réponses ont été envoyées avec ce lien aujourd'hui. Réessayez demain, ou écrivez-nous directement.",inconnu:"Ce lien n'est plus valable. Écrivez-nous, on vous en renvoie un.",incomplet:"Il manque une information dans votre réponse. Vérifiez chaque personne, puis renvoyez-la."};
 ERR.indisponible=ERR.erreur;ERR.refus=ERR.incomplet;
 const numero=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return'e-'+[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
@@ -359,8 +363,8 @@ function carton(){const c=$('carton'),seul=G.n.length==1;
   const id=cur,fin=(le,cm)=>{S.r[id]={...clone(d),le,cm:cm?1:0};delete S.r[id]._n;delete D[id];edit[id]=0;chg[id]=0;garde();save();neuf=1;carton();cle();$('reponse').scrollIntoView()};
   if(DEMO)return fin(void 0,d.mail?.trim()?1:0);
   d._n||=numero();garde();const bt=f.querySelector('.env'),fil=versFil(d);envoi=1;bt.disabled=true;bt.textContent='Envoi en cours…';$('err').textContent='';
-  const o=await poster({i:id,n:d._n,r:fil});envoi=0;if(cur!=id)return;
-  if(o.ok){ecrire('am-i-'+id,{...(lire('am-i-'+id)||{}),rep:{recu:o.recu,le:o.le,s:G.s,r:fil,cm:o.m?1:0}});fin(o.le,o.m)}
+  const o=await poster({i:id,n:d._n,r:fil,d:1});envoi=0;if(cur!=id)return;
+  if(o.ok){ecrire('am-i-'+id,{...(lire('am-i-'+id)||{}),rep:{recu:o.recu,le:o.le,s:G.s,r:fil,cm:o.m?1:0}});fin(o.le,o.m);if(!o.m)suite(id,o.recu,o.le)}
   else{bt.disabled=false;bt.textContent='Renvoyer ma réponse';$('err').textContent=ERR[o.e]||ERR.reseau}}}
 
 const cop=async(t,b,x)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=x}catch{b.textContent='Copie impossible ici'}setTimeout(()=>b.textContent=o,1800)};
