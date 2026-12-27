@@ -114,7 +114,7 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 @media(min-width:900px) and (orientation:landscape){.cadre{right:50%}.cadre .im{background-image:url(nuit.jpg);background-position:0 100%}.cadre::after{background:linear-gradient(#0d110726,#0d110700 28%)}
 #soir .leg{justify-self:end;align-self:center;width:50%;max-width:none;text-align:left;padding:0 clamp(40px,6vw,110px)}#soir .leg .gd{font-size:clamp(30px,3.7vw,60px)}}
 </style>
-<section class="b" id="programme"><div><h2 class="rv" id="ptitre"></h2><p class="note">Les horaires sont encore provisoires, on vous confirme tout avant le jour J.</p><div id="jours"></div></div></section>
+<section class="b" id="programme"><div><h2 class="rv" id="ptitre"></h2><div id="jours"></div></div></section>
 <section id="soir"><div class="stage"><div class="cadre" id="scadre"><div class="im" role="img" aria-label="La salle du Manège éclairée à la tombée de la nuit, vue depuis le parc"></div></div><div class="leg" id="sleg"><p class="cap">Samedi soir</p><p class="gd">On dîne, on danse, et on ne regarde plus l'heure</p><p class="cr">Photo : Nicolas Lefebvre</p></div></div></section>
 
 <style>
@@ -334,7 +334,7 @@ function resume(d){const n=G.n,q=d.p.map((x,i)=>({v:x.v,m:x.m,i})),oui=q.filter(
 function faq(){const sam="l'accueil commence à 14h30 au parking du domaine, pour une cérémonie à 15h30",q=[
  ["Jusqu'à quand peut-on répondre ?",`Jusqu'au ${limT()}. Vous pouvez revenir sur cette page avec le même lien et modifier votre réponse jusqu'à cette date.`],
  ["Qui est invité ?",`Cette invitation est pour ${esc(et(G.n))}${G.a.some(Boolean)?', avec la personne de votre choix':''}. On aimerait pouvoir accueillir tout le monde, mais les places sont comptées : merci de tout cœur pour votre compréhension.`],
- ["À quelle heure faut-il arriver ?",(G.t=='w'?`Vendredi, rendez-vous à 15h à la mairie. Samedi, ${sam}.`:`Samedi, ${sam}.`)+(G.t=='c'?" Le vin d'honneur se termine vers 19h30.":'')+" Ces horaires sont encore provisoires, on vous les confirme avant le jour J."],
+ ["À quelle heure faut-il arriver ?",(G.t=='w'?`Vendredi, rendez-vous à 15h à la mairie. Samedi, ${sam}.`:`Samedi, ${sam}.`)+(G.t=='c'?" Le vin d'honneur se termine vers 19h30.":'')],
  ["Peut-on porter du blanc à la cérémonie ?","Non, ou les demoiselles d'honneur vous prendront pour cible. Le blanc est pour la mariée, toutes les autres couleurs sont les bienvenues."],
  ["Où dort-on ?",G.r?"On vous a gardé une chambre au domaine : dites-nous dans votre réponse si vous la prenez. Les lits seront faits, pensez juste à vos serviettes de toilette.":"Le domaine ne peut pas loger tout le monde. Vous trouverez quelques suggestions de logements dans la partie « Où dormir ». En juillet, mieux vaut réserver tôt."],
  ["J'ai une allergie ou un régime particulier, comment faire ?","Indiquez-le dans votre réponse, on préviendra le traiteur."],
