@@ -106,25 +106,25 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 @media(max-width:760px){.jour{grid-template-columns:1fr}.jour header{position:static;display:flex;align-items:flex-end;gap:20px;padding-bottom:46px}.jn{margin:0 0 4px}}
 #soir{height:var(--vh);background:var(--nu);color:var(--iv)}.js #soir{height:calc(var(--vh)*2.1)}
 .cadre{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
-.cadre .im{position:absolute;inset:0;background:url(nuit-tel.jpg) 50% 36%/cover;will-change:transform}
+.cadre .im{position:absolute;inset:0;background:url(manege.jpg) 50% 60%/cover;will-change:transform}
 .cadre::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d110733,#0d110700 22%,#0d110700 56%,#0d1107e6 88%)}
 .leg{position:relative;align-self:end;padding:0 24px clamp(96px,13svh,150px);max-width:980px}
 .leg .gd{font:400 clamp(30px,4.8vw,68px)/1.1 var(--ti);letter-spacing:-.01em;margin-top:18px;text-wrap:balance}
 .leg .cr{margin-top:20px;font:400 12.5px/1.4 var(--tx);letter-spacing:.04em;color:#f3f1e9b3}
-@media(min-width:900px) and (orientation:landscape){.cadre{right:50%}.cadre .im{background-image:url(nuit.jpg);background-position:0 100%}.cadre::after{background:linear-gradient(#0d110726,#0d110700 28%)}
+@media(min-width:900px) and (orientation:landscape){.cadre{right:50%}.cadre .im{background-image:url(manege.jpg);background-position:50% 60%}.cadre::after{background:linear-gradient(#0d110726,#0d110700 28%)}
 #soir .leg{justify-self:end;align-self:center;width:50%;max-width:none;text-align:left;padding:0 clamp(40px,6vw,110px)}#soir .leg .gd{font-size:clamp(30px,3.7vw,60px)}}
 </style>
 <section class="b" id="programme"><div><h2 class="rv" id="ptitre" data-k="p"></h2><div id="jours"></div></div></section>
-<section id="soir" hidden><div class="stage"><div class="cadre" id="scadre"><div class="im" data-p="p4" role="img" aria-label="La salle du Manège éclairée à la tombée de la nuit, vue depuis le parc"></div></div><div class="leg" id="sleg"><p class="cap" data-k="sc">Samedi soir</p><p class="gd" data-k="sg">On dîne, on danse, et on ne regarde plus l'heure</p></div></div></section>
+<section id="soir" hidden><div class="stage"><div class="cadre" id="scadre"><div class="im" data-p="p4" role="img" aria-label="Une grande table nappée de blanc devant la verrière de la salle du Manège"></div></div><div class="leg" id="sleg"><p class="cap" data-k="sc">Samedi soir</p><p class="gd" data-k="sg">On dîne, on danse, et on ne regarde plus l'heure</p></div></div></section>
 
 <style>
 .deux{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,8vw,130px);align-items:center}
 #lieu .gdp{font-size:clamp(18px,1.5vw,20px);margin:30px 0 26px;max-width:32em}
 #lieu address{font:400 13px/1.9 var(--tx);letter-spacing:.2em;text-transform:uppercase}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-#lieu .arch{max-width:440px;width:100%;justify-self:end}#lph .im{background-image:url(manoir.jpg)}
+#lieu .arch{max-width:440px;width:100%;justify-self:end}#lph .im{background-image:url(parc.jpg);background-position:50% 60%}
 .vues figure{grid-column:span 2}.vues figure:first-child{grid-column:1/-1}.vues{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(64px,9vw,130px)!important}
-.vues img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--li)}.vues figure:first-child img{aspect-ratio:16/8.4;object-position:50% 62%}.vues figcaption{margin:12px 0 16px}
+.vues img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--li)}.vues figure:first-child img{aspect-ratio:16/8.4;object-position:50% 50%}.vues figcaption{margin:12px 0 16px}
 @media(max-width:899px){.vues{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:none!important;margin-inline:calc(-1*max(6vw,22px))!important;padding-inline:max(6vw,22px)}.vues::-webkit-scrollbar{display:none}.vues figure{flex:0 0 78%;scroll-snap-align:center}.vues figcaption{margin-bottom:0}.vues figure:first-child img{aspect-ratio:3/2}}
 .chif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:center;margin-top:clamp(70px,10vw,150px)!important;padding-top:clamp(44px,6vw,84px);border-top:1px solid #262b1c2b}
 .chif .nb{font:400 clamp(34px,7.4vw,112px)/.95 var(--ti);letter-spacing:-.01em;font-variant-numeric:lining-nums}
@@ -137,17 +137,17 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 @media(max-width:560px){.bon{grid-template-columns:1fr}.chif .nb small{display:block;margin:10px 0 0}.chif .cap{letter-spacing:.14em}}
 </style>
 <section class="b" id="lieu"><div class="deux"><div><h2 class="rv" data-k="lt">Le Domaine<br>de la Hêtraie</h2><p class="gdp" data-k="lx">Un clos-masure normand de cinq hectares : un manoir, un colombier, une grange et des pommiers, à l'abri de hêtres centenaires.</p><address>402 rue de l'Église<br>76760 Ectot-l'Auber</address><div class="act"><a class="bt" target="_blank" rel="noopener" href="https://www.google.fr/maps/dir//Domaine+de+la+H%C3%AAtraie,+402+Rue+de+l'%C3%89glise,+76760+Ectot-l'Auber/">Voir l'itinéraire</a><button class="l" id="cadr">Copier l'adresse</button></div></div>
-<figure class="arch" id="lph"><div class="im" data-p="p5" role="img" aria-label="Le manoir du domaine, au bout de son allée bordée de haies"></div></figure></div>
-<div class="vues" tabindex="0" role="group" aria-label="Vues du domaine"><figure><img src="manege.jpg" data-p="p7" alt="Une grande table nappée de blanc devant la verrière de la salle du Manège" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c2">La salle du Manège</figcaption></figure><figure><img src="colombier.jpg" data-p="p6" alt="Le colombier, une tour ronde en brique sous un toit d'ardoise" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c1">Le colombier</figcaption></figure><figure><img src="gite.jpg" data-p="p8" alt="La façade en brique du gîte, ses portes en arc et ses rhododendrons" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c3">Le gîte</figcaption></figure><figure><img src="pergola.jpg" data-p="p11" alt="La pergola en bois, bordée de rosiers et de grands pots" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c5">La pergola</figcaption></figure></div>
+<figure class="arch" id="lph"><div class="im" data-p="p5" role="img" aria-label="Le parc du domaine et ses grands arbres"></div></figure></div>
+<div class="vues" tabindex="0" role="group" aria-label="Vues du domaine"><figure><img src="facade.jpg" data-p="p7" alt="Le manoir en brique, derrière sa grille blanche, au bout de l'allée" width="1600" height="1065" loading="lazy"><figcaption class="cap" data-k="c2">Le manoir</figcaption></figure><figure><img src="colombier.jpg" data-p="p6" alt="Le colombier, une tour ronde en brique sous un toit d'ardoise" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c1">Le colombier</figcaption></figure><figure><img src="gite.jpg" data-p="p8" alt="La façade en brique du gîte, ses portes en arc et ses rhododendrons" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c3">Le gîte</figcaption></figure><figure><img src="pergola.jpg" data-p="p11" alt="La pergola en bois, bordée de rosiers et de grands pots" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c5">La pergola</figcaption></figure></div>
 <div class="chif"><div><p class="nb"><span data-n="20">20</span><small>min</small></p><p class="cap">de la mer</p></div><div><p class="nb"><span data-n="30">30</span><small>min</small></p><p class="cap">de Rouen</p></div><div><p class="nb"><span data-n="150" data-f="h">2&nbsp;h&nbsp;30</span></p><p class="cap">de Paris</p></div></div>
 <div class="bon" id="bon"></div></section>
 
 <style>
 #dormir{background:var(--li)}#dormir .intro{margin-top:26px;max-width:34em;font-size:clamp(18px,1.5vw,20px)}
-.cle{position:relative;background:var(--ol);color:var(--iv);padding:clamp(36px,6vw,84px);margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:28px 40px;align-items:end}
+.cle{position:relative;background:var(--ol);color:var(--iv);padding:clamp(36px,6vw,84px);margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(32px,4vw,56px);align-items:center}.cle:not(:has(.choix)){grid-template-columns:minmax(0,1fr)}
 .cle::before{content:"";position:absolute;inset:10px;border:1px solid #f3f1e94d;pointer-events:none}
 .cle h3{font-size:clamp(28px,3.8vw,52px);line-height:1.1;margin:14px 0 18px}.cle p:not(.cap){max-width:44ch;color:#ecedde}
-.cle .choix{display:flex;flex-direction:column;gap:10px;min-width:250px}.cle .q{font:400 24px/1.2 var(--ti);margin-bottom:6px;color:var(--iv)}
+.cle .choix{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:250px;align-self:stretch;padding-left:clamp(32px,4vw,56px);border-left:1px solid #f3f1e94d}.cle .choix .bt{width:100%}.cle .q{font:400 24px/1.2 var(--ti);margin-bottom:6px;color:var(--iv)}
 .cle .bt{background:none;color:var(--iv);border-color:#f3f1e9b3}.cle .bt[aria-pressed=true]{background:var(--iv);color:var(--nu);border-color:var(--iv)}
 @media(hover:hover){.cle .bt:hover{background:#f3f1e92e;border-color:var(--iv);color:var(--iv)}.cle .bt[aria-pressed=true]:hover{background:var(--iv);color:var(--nu)}}
 .cle .suite{font-size:15px;line-height:1.5;margin-top:6px;max-width:28ch}.cle .suite a{color:inherit}
@@ -155,7 +155,7 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 .lg{list-style:none;margin-top:clamp(28px,4vw,44px)}
 .lg li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px 32px;align-items:center;padding:26px 0;border-top:1px solid #262b1c2b}.lg li:last-child{border-bottom:1px solid #262b1c2b}
 .lg strong{font:400 clamp(22px,2.2vw,27px)/1.2 var(--ti)}
-@media(max-width:760px){.lg li,.cle{grid-template-columns:1fr}.lg .bt,.cle .bt{justify-self:start}}
+@media(max-width:760px){.lg li,.cle{grid-template-columns:1fr}.lg .bt,.cle .bt{justify-self:start}.cle .choix{min-width:0;padding:26px 0 0;border-left:0;border-top:1px solid #f3f1e94d}}
 </style>
 <section class="b" id="dormir"><div><h2 class="rv" data-k="dt">Où dormir</h2><p class="intro" id="dintro"></p><div id="cle"></div><div class="lgs"><button class="bt l" id="lgb" aria-expanded="false" aria-controls="lgz">Voir les logements aux environs</button><p class="sugg" data-k="su">Ce sont seulement des suggestions : on ne garantit pas qu'il y reste de la place.</p><div id="lgz" hidden><div class="cart" id="lgc"></div><ul class="lg" id="lg"></ul></div></div></div></section>
 
