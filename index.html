@@ -80,7 +80,7 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 .js .arch:not(.on){clip-path:inset(55% 0 0 0)}.js .arch.on{clip-path:inset(0);transition:clip-path 1.7s var(--e)}
 #ph0 .im{background-image:url(couple-1.jpg)}#ph1 .im{background-image:url(couple-2.jpg)}
 .trio .arch:last-child{margin-top:clamp(40px,9vw,130px)}
-.jj .nb{font:400 clamp(70px,10vw,136px)/.95 var(--ti);letter-spacing:-.01em;margin:10px 0 14px;font-variant-numeric:lining-nums}
+.jj .nb{position:relative;min-height:.95em;font:400 clamp(70px,10vw,136px)/.95 var(--ti);letter-spacing:-.01em;margin:10px 0 14px;font-variant-numeric:lining-nums}.jj .nb::before{content:attr(data-n);visibility:hidden}#jj{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:700px){.trio{grid-template-columns:1fr 1fr}.jj{grid-column:1/-1;order:3;margin-top:34px}}
 </style>
 <section class="b" id="mot"><div class="col"><h2 class="rv">Bienvenue</h2><p class="lire" id="motp"></p><p class="sig">Antoine &amp; Marie</p></div>
@@ -311,7 +311,7 @@ function site(){const n=G.n,dts=dates(G.m);
  $('hpour').textContent=et(n)+',';$('hdate').textContent=dts;
  const tx=[G.t=='w'?"On se marie, et on vous veut avec nous du premier au dernier verre : à la mairie le vendredi, à la fête le samedi, au brunch le dimanche.":G.t=='s'?"On se marie, et on a très envie de vous avoir avec nous, de la cérémonie du samedi jusqu'au brunch du dimanche.":G.t=='d'?"On se marie, et on a très envie de vous avoir avec nous samedi, de la cérémonie jusqu'au bout de la nuit.":"On se marie, et on serait très heureux de vous avoir à nos côtés pour la cérémonie, puis pour trinquer ensemble.","Tout a pris un autre tournant à Bali, à la fin de l'été 2026, avec une question et un oui. Il nous reste à le fêter avec vous, en Normandie."];
  let i=0;$('motp').innerHTML=tx.map(p=>'<span class="pa">'+(G.n.length==1?tuTxt(p):p).split(' ').map(w=>`<i style="--i:${i++}">${esc(w)}</i>`).join(' ')+'</span>').join('');$('motp').style.setProperty('--n',i);
- const d0=new Date;d0.setHours(0,0,0,0);const jd=Math.max(0,Math.round((new Date(2028,6,G.m.includes('civ')?14:G.m.includes('cer')||G.m.includes('din')?15:16)-d0)/864e5));$('jj').dataset.n=jd;$('jj').textContent=jd;
+ const d0=new Date;d0.setHours(0,0,0,0);const jd=Math.max(0,Math.round((new Date(2028,6,G.m.includes('civ')?14:G.m.includes('cer')||G.m.includes('din')?15:16)-d0)/864e5));$('jj').dataset.n=jd;$('jj').parentNode.dataset.n=jd;$('jj').textContent=jd;
  rv($('ptitre'),G.t=='c'?'Votre après-midi<br>avec nous':G.t=='d'?'Votre samedi<br>avec nous':'Votre week\u2011end<br>avec nous');
  const pj=prog(G.g);$('programme').hidden=!pj.length;nav.querySelector('[href="#programme"]').hidden=!pj.length;$('jours').innerHTML=pj.map(j=>`<article class="jour"><header>${j.n&&`<p class="num">${j.n}</p>`}<p class="jn">${esc(j.j)}<span class="cap">${esc(j.c)}</span></p></header><ol class="fil">${j.i.map(l=>`<li>${l.h&&`<time>${esc(l.h)}</time>`}<h3>${esc(l.t)}</h3>${l.x&&`<p>${esc(l.x)}</p>`}</li>`).join('')}</ol></article>`).join('');
  DYN=[];if(!RM)document.querySelectorAll('.fil').forEach(f=>add(DYN,f,(r,vh)=>cl((vh*.64-r.top)/r.height),(s,el)=>{el.style.setProperty('--p',s.toFixed(4));for(const li of el.children)li.classList.toggle('lu',li.offsetTop<=s*el.offsetHeight+6)}));
