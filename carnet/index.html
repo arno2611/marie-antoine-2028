@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet mariage</title>
+<meta name="apple-mobile-web-app-title" content="Carnet mariage">
+<link rel="apple-touch-icon" sizes="180x180" href="icone-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png"><link rel="icon" type="image/png" sizes="64x64" href="onglet.png">
+<script>
+// #i-<code> : première visite, on montre comment ajouter l'icône. #<code> : on ouvre directement. Aucun code n'est écrit dans cette page.
+var m=/^#(i-)?([A-Za-z0-9]{16,40})$/.exec(location.hash),but=m?'https://claude.ai/artifact/'+m[2]:'';
+if(but&&!m[1])location.replace(but);
+else if(but)history.replaceState(null,'','#'+m[2]);
+</script>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100svh;display:grid;place-items:center;padding:40px 24px;background:#f3f1e9;color:#262b1c;font:400 18px/1.55 Jost,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{width:100%;max-width:400px}img{display:block;height:92px;margin:0 auto 34px}h1{font:400 38px/1.1 "Playfair Display",Georgia,serif;text-align:center;margin-bottom:30px}
+ol{list-style:none;padding:0;border-top:1px solid #262b1c21}li{padding:16px 0;border-bottom:1px solid #262b1c21}b{font-weight:500}
+a{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:30px;border-radius:999px;background:#5d6146;color:#f3f1e9;text-decoration:none;font-size:14px;letter-spacing:.18em;text-transform:uppercase}[hidden]{display:none!important}p{text-align:center}
+</style></head><body><main><img src="monogramme.svg" alt="">
+<h1 id="t">Le carnet<br>sur votre iPhone</h1>
+<ol id="e"><li>Dans Safari, touchez le bouton <b>Partager</b>.</li><li>Choisissez <b>Sur l'écran d'accueil</b>.</li><li>Si l'option <b>Ouvrir comme app web</b> s'affiche, désactivez-la.</li><li>Touchez <b>Ajouter</b>.</li></ol>
+<a id="o" href="#">Ouvrir le carnet</a><p id="r" hidden>Cette page est privée.</p></main>
+<script>if(but&&m[1])document.getElementById('o').href=but;else{document.getElementById('e').hidden=document.getElementById('o').hidden=true;document.getElementById('t').textContent='Carnet mariage';document.getElementById('r').hidden=!!but}</script>
+</body></html>
