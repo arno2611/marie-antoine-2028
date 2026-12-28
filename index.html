@@ -64,8 +64,8 @@ h1 .e{font-size:.46em;font-style:italic;color:#96794a;line-height:1.15;letter-sp
 h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 </style>
 <nav id="nav" aria-label="Sections"><a class="mono" href="#hero" aria-label="Haut de page"><svg class="lgo" viewBox="0 0 1507 1561" aria-hidden="true"><use href="#mono-am"/></svg></a><div class="liens"><a href="#programme">Programme</a><a href="#lieu">Le lieu</a><a href="#dormir">Dormir</a><a href="#faq">Questions</a></div><a class="bt" href="#reponse">Répondre</a></nav>
-<header id="hero"><div class="stage"><div class="vue"><i id="hvue" role="img" aria-label="Antoine et Marie courant main dans la main sur une plage, en noir et blanc"></i></div><div class="halo"></div><div class="voile" id="hvoile"></div>
-<div class="titre" id="htitre"><div class="haut"><p class="pour" id="hpour"></p><h1><span class="ln"><span>Antoine</span></span><span class="ln e"><span>&amp;</span></span><span class="ln"><span>Marie</span></span></h1></div><div class="bas"><p class="inv">vous invitent à leur mariage</p><p class="cap" id="hdate"></p><p class="cap">Domaine de la Hêtraie, Normandie</p></div></div>
+<header id="hero"><div class="stage"><div class="vue"><i id="hvue" data-p="p1" role="img" aria-label="Antoine et Marie courant main dans la main sur une plage, en noir et blanc"></i></div><div class="halo"></div><div class="voile" id="hvoile"></div>
+<div class="titre" id="htitre"><div class="haut"><p class="pour" id="hpour"></p><h1><span class="ln"><span>Antoine</span></span><span class="ln e"><span>&amp;</span></span><span class="ln"><span>Marie</span></span></h1></div><div class="bas"><p class="inv" data-k="inv">vous invitent à leur mariage</p><p class="cap" id="hdate"></p><p class="cap">Domaine de la Hêtraie, Normandie</p></div></div>
 <div class="defile" aria-hidden="true"></div><div class="seuil" aria-hidden="true"><svg class="lgo" viewBox="0 0 1507 1561" aria-hidden="true"><use href="#mono-am"/></svg></div></div></header>
 
 <style>
@@ -83,10 +83,10 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 .jj .nb{position:relative;min-height:.95em;font:400 clamp(70px,10vw,136px)/.95 var(--ti);letter-spacing:-.01em;margin:10px 0 14px;font-variant-numeric:lining-nums}.jj .nb::before{content:attr(data-n);visibility:hidden}#jj{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:700px){.trio{grid-template-columns:1fr 1fr}.jj{grid-column:1/-1;order:3;margin-top:34px}}
 </style>
-<section class="b" id="mot"><div class="col"><h2 class="rv">Bienvenue</h2><p class="lire" id="motp"></p><p class="sig">Antoine &amp; Marie</p></div>
-<div class="trio"><figure class="arch" id="ph0"><div class="im" role="img" aria-label="Antoine et Marie face à face, main dans la main, les pieds dans la mer"></div></figure>
+<section class="b" id="mot"><div class="col"><h2 class="rv" data-k="bv">Bienvenue</h2><p class="lire" id="motp" data-k="m"></p><p class="sig">Antoine &amp; Marie</p></div>
+<div class="trio"><figure class="arch" id="ph0"><div class="im" data-p="p2" role="img" aria-label="Antoine et Marie face à face, main dans la main, les pieds dans la mer"></div></figure>
 <div class="jj"><p class="cap">Rendez-vous dans</p><p class="nb"><span id="jj"></span></p><p class="cap">jours</p></div>
-<figure class="arch" id="ph1"><div class="im" role="img" aria-label="Antoine et Marie marchant sur la plage, Marie se retourne en souriant"></div></figure></div></section>
+<figure class="arch" id="ph1"><div class="im" data-p="p3" role="img" aria-label="Antoine et Marie marchant sur la plage, Marie se retourne en souriant"></div></figure></div></section>
 
 <style>
 #programme{background:var(--nu);color:var(--iv)}#programme .note{margin-top:24px;color:#c9cbb5;max-width:46ch}
@@ -114,8 +114,8 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 @media(min-width:900px) and (orientation:landscape){.cadre{right:50%}.cadre .im{background-image:url(nuit.jpg);background-position:0 100%}.cadre::after{background:linear-gradient(#0d110726,#0d110700 28%)}
 #soir .leg{justify-self:end;align-self:center;width:50%;max-width:none;text-align:left;padding:0 clamp(40px,6vw,110px)}#soir .leg .gd{font-size:clamp(30px,3.7vw,60px)}}
 </style>
-<section class="b" id="programme"><div><h2 class="rv" id="ptitre"></h2><div id="jours"></div></div></section>
-<section id="soir" hidden><div class="stage"><div class="cadre" id="scadre"><div class="im" role="img" aria-label="La salle du Manège éclairée à la tombée de la nuit, vue depuis le parc"></div></div><div class="leg" id="sleg"><p class="cap">Samedi soir</p><p class="gd">On dîne, on danse, et on ne regarde plus l'heure</p></div></div></section>
+<section class="b" id="programme"><div><h2 class="rv" id="ptitre" data-k="p"></h2><div id="jours"></div></div></section>
+<section id="soir" hidden><div class="stage"><div class="cadre" id="scadre"><div class="im" data-p="p4" role="img" aria-label="La salle du Manège éclairée à la tombée de la nuit, vue depuis le parc"></div></div><div class="leg" id="sleg"><p class="cap" data-k="sc">Samedi soir</p><p class="gd" data-k="sg">On dîne, on danse, et on ne regarde plus l'heure</p></div></div></section>
 
 <style>
 .deux{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,8vw,130px);align-items:center}
@@ -136,9 +136,9 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 @media(max-width:900px){.deux{grid-template-columns:1fr}#lieu .arch{justify-self:center;max-width:340px}.bon{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.bon{grid-template-columns:1fr}.chif .nb small{display:block;margin:10px 0 0}.chif .cap{letter-spacing:.14em}}
 </style>
-<section class="b" id="lieu"><div class="deux"><div><h2 class="rv">Le Domaine<br>de la Hêtraie</h2><p class="gdp">Un clos-masure normand de cinq hectares : un manoir, un colombier, une grange et des pommiers, à l'abri de hêtres centenaires.</p><address>402 rue de l'Église<br>76760 Ectot-l'Auber</address><div class="act"><a class="bt" target="_blank" rel="noopener" href="https://www.google.fr/maps/dir//Domaine+de+la+H%C3%AAtraie,+402+Rue+de+l'%C3%89glise,+76760+Ectot-l'Auber/">Voir l'itinéraire</a><button class="l" id="cadr">Copier l'adresse</button></div></div>
-<figure class="arch" id="lph"><div class="im" role="img" aria-label="Le manoir du domaine, au bout de son allée bordée de haies"></div></figure></div>
-<div class="vues" tabindex="0" role="group" aria-label="Vues du domaine"><figure><img src="colombier.jpg" alt="Le colombier, une tour ronde en brique sous un toit d'ardoise" width="1440" height="960" loading="lazy"><figcaption class="cap">Le colombier</figcaption></figure><figure><img src="manege.jpg" alt="La salle du Manège et son pignon vitré, avec le gîte en brique derrière" width="1440" height="960" loading="lazy"><figcaption class="cap">La salle du Manège</figcaption></figure><figure><img src="gite.jpg" alt="La façade en brique du gîte, ses portes en arc et ses hortensias" width="1440" height="960" loading="lazy"><figcaption class="cap">Le gîte</figcaption></figure><figure><img src="terrasse.jpg" alt="La terrasse en bois le long de la salle, face au parc et aux hêtres" width="1440" height="960" loading="lazy"><figcaption class="cap">La terrasse</figcaption></figure></div>
+<section class="b" id="lieu"><div class="deux"><div><h2 class="rv" data-k="lt">Le Domaine<br>de la Hêtraie</h2><p class="gdp" data-k="lx">Un clos-masure normand de cinq hectares : un manoir, un colombier, une grange et des pommiers, à l'abri de hêtres centenaires.</p><address>402 rue de l'Église<br>76760 Ectot-l'Auber</address><div class="act"><a class="bt" target="_blank" rel="noopener" href="https://www.google.fr/maps/dir//Domaine+de+la+H%C3%AAtraie,+402+Rue+de+l'%C3%89glise,+76760+Ectot-l'Auber/">Voir l'itinéraire</a><button class="l" id="cadr">Copier l'adresse</button></div></div>
+<figure class="arch" id="lph"><div class="im" data-p="p5" role="img" aria-label="Le manoir du domaine, au bout de son allée bordée de haies"></div></figure></div>
+<div class="vues" tabindex="0" role="group" aria-label="Vues du domaine"><figure><img src="colombier.jpg" data-p="p6" alt="Le colombier, une tour ronde en brique sous un toit d'ardoise" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c1">Le colombier</figcaption></figure><figure><img src="manege.jpg" data-p="p7" alt="La salle du Manège et son pignon vitré, avec le gîte en brique derrière" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c2">La salle du Manège</figcaption></figure><figure><img src="gite.jpg" data-p="p8" alt="La façade en brique du gîte, ses portes en arc et ses hortensias" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c3">Le gîte</figcaption></figure><figure><img src="terrasse.jpg" data-p="p9" alt="La terrasse en bois le long de la salle, face au parc et aux hêtres" width="1440" height="960" loading="lazy"><figcaption class="cap" data-k="c4">La terrasse</figcaption></figure></div>
 <div class="chif"><div><p class="nb"><span data-n="20">20</span><small>min</small></p><p class="cap">de la mer</p></div><div><p class="nb"><span data-n="30">30</span><small>min</small></p><p class="cap">de Rouen</p></div><div><p class="nb"><span data-n="150" data-f="h">2h30</span></p><p class="cap">de Paris</p></div></div>
 <div class="bon" id="bon"></div></section>
 
@@ -157,7 +157,7 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 .lg strong{font:400 clamp(22px,2.2vw,27px)/1.2 var(--ti)}
 @media(max-width:760px){.lg li,.cle{grid-template-columns:1fr}.lg .bt,.cle .bt{justify-self:start}}
 </style>
-<section class="b" id="dormir"><div><h2 class="rv">Où dormir</h2><p class="intro" id="dintro"></p><div id="cle"></div><div class="lgs"><button class="bt l" id="lgb" aria-expanded="false" aria-controls="lgz">Voir les logements aux environs</button><p class="sugg">Ce sont seulement des suggestions : on ne garantit pas qu'il y reste de la place.</p><div id="lgz" hidden><div class="cart" id="lgc"></div><ul class="lg" id="lg"></ul></div></div></div></section>
+<section class="b" id="dormir"><div><h2 class="rv" data-k="dt">Où dormir</h2><p class="intro" id="dintro"></p><div id="cle"></div><div class="lgs"><button class="bt l" id="lgb" aria-expanded="false" aria-controls="lgz">Voir les logements aux environs</button><p class="sugg" data-k="su">Ce sont seulement des suggestions : on ne garantit pas qu'il y reste de la place.</p><div id="lgz" hidden><div class="cart" id="lgc"></div><ul class="lg" id="lg"></ul></div></div></div></section>
 
 <style>
 #reponse{background:var(--nu)}
@@ -193,9 +193,9 @@ footer h2{font-size:clamp(36px,5vw,64px);margin:0 0 16px}
 .fqs .rep{padding:0 36px 26px 0;max-width:56ch}.js .fqs details[open] .rep{animation:fq .55s var(--e)}@keyframes fq{from{opacity:0;transform:translateY(-6px)}}
 @media(max-width:900px){.fq{grid-template-columns:1fr}.fq>div:first-child{position:static}}
 </style>
-<section class="b" id="faq"><div class="fq"><div><h2 class="rv">Vos questions</h2></div><div><div id="faqs" class="fqs"></div><div id="qp"></div></div></div></section>
+<section class="b" id="faq"><div class="fq"><div><h2 class="rv" data-k="fq">Vos questions</h2></div><div><div id="faqs" class="fqs"></div><div id="qp"></div></div></div></section>
 <section class="b" id="reponse"><div id="carton"></div></section>
-<footer class="b"><div><figure class="arch" id="fph"><div class="im" role="img" aria-label="Antoine et Marie, souriants, assis au pied de grands rochers"></div></figure><h2>À très vite</h2><p class="cap" id="pied"></p><div class="mono"><svg class="lgo" viewBox="0 0 1507 1561" aria-hidden="true"><use href="#mono-am"/></svg></div></div></footer>
+<footer class="b"><div><figure class="arch" id="fph"><div class="im" data-p="p10" role="img" aria-label="Antoine et Marie, souriants, assis au pied de grands rochers"></div></figure><h2 data-k="at">À très vite</h2><p class="cap" id="pied"></p><div class="mono"><svg class="lgo" viewBox="0 0 1507 1561" aria-hidden="true"><use href="#mono-am"/></svg></div></div></footer>
 </main>
 
 
@@ -310,7 +310,7 @@ ERR.indisponible=ERR.erreur;ERR.refus=ERR.incomplet;
 const numero=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return'e-'+[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 // installe l'invitation reçue du service, avec la dernière réponse connue du foyer
 const adapter=(d,av)=>{d.p=G.pid.map((id,i)=>{const k=av.pid.indexOf(id),x=k<0?null:d.p[k];if(!x)return{v:null,m:[...G.pm[i]]};const m=(x.m||[]).filter(y=>G.pm[i].includes(y));if(!G.a[i]){delete x.acc;delete x.accn;delete x.rga}if(!G.k[i]){delete x.age;delete x.ke}if(!G.pj[i])delete x.j;return{...x,m:m.length?m:[...G.pm[i]],v:x.v&&!m.length?null:x.v}});if(d.l=='dom'&&G.r!=av.r)d.l='';if(!G.r||G.r!=av.r)delete d.ch;delete d._n;return d};
-function poser(j,o){const av=G&&G.id==j?G:null;let maj=0;G=foyerDe(j,o.inv.p,o.inv.r,o.inv.s,o.inv.g);G.fq=o.inv.fq;G.ip=o.inv.ip;G.bq=o.inv.et;G.ch=o.inv.ch;G.qs=o.inv.qs;LIM=/^\d{4}-\d\d-\d\d$/.test(o.inv.lim)?o.inv.lim:LIM;FERME=o.inv.clos!=null?(o.inv.clos?1:0):jourP()>LIM?1:0;delete S.r[j];chg[j]=0;const rc=o.rep?.recu||'';if(D[j]&&B[j]!=null&&B[j]!==rc){delete D[j];delete B[j];edit[j]=0;ecrire('am-d-'+j,null);vieux[j]=1}if(av&&av.s!=G.s&&D[j]){adapter(D[j],av);maj=1}
+function poser(j,o){const av=G&&G.id==j?G:null;let maj=0;G=foyerDe(j,o.inv.p,o.inv.r,o.inv.s,o.inv.g);G.fq=o.inv.fq;G.ip=o.inv.ip;G.bq=o.inv.et;G.ch=o.inv.ch;G.sx=o.inv.sx;G.qs=o.inv.qs;LIM=/^\d{4}-\d\d-\d\d$/.test(o.inv.lim)?o.inv.lim:LIM;FERME=o.inv.clos!=null?(o.inv.clos?1:0):jourP()>LIM?1:0;delete S.r[j];chg[j]=0;const rc=o.rep?.recu||'';if(D[j]&&B[j]!=null&&B[j]!==rc){delete D[j];delete B[j];edit[j]=0;ecrire('am-d-'+j,null);vieux[j]=1}if(av&&av.s!=G.s&&D[j]){adapter(D[j],av);maj=1}
  const br=lire('am-d-'+j);if(!D[j]&&br?.d&&br.s==G.s&&br.d.p?.length==G.n.length){if(br.b==null||br.b===rc){D[j]=br.d;B[j]=br.b??null}else{ecrire('am-d-'+j,null);vieux[j]=1}}
  if(o.rep?.r){const x=duFil(o.rep.r);if(x.aRevoir||o.rep.s!=o.inv.s){chg[j]=1;D[j]??=x.d}else S.r[j]={...x.d,le:o.rep.le,cm:o.rep.cm?1:0};if(D[j]&&!chg[j])edit[j]=1}if(maj)chg[j]=1;if(FERME){delete D[j];delete B[j];edit[j]=0;chg[j]=0;vieux[j]=0;ecrire('am-d-'+j,null);if(o.rep?.r&&!S.r[j]){const x=duFil(o.rep.r);if(x.d)S.r[j]={...x.d,le:o.rep.le,cm:o.rep.cm?1:0}}}if(D[j]&&B[j]==null)B[j]=rc;if(!S.r[j])vieux[j]=0}
 const IPX=[];
@@ -346,12 +346,28 @@ document.querySelectorAll('.rv').forEach(e=>{if(e.innerHTML)rv(e,e.innerHTML);io
 document.querySelectorAll('.arch,[data-n],#jj').forEach(e=>io?.observe(e));
 nav.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$(a.hash.slice(1)).scrollIntoView({behavior:RM?'auto':'smooth'})};
 
+// les textes et les photos changés dans le carnet ; sans changement, ceux de la page restent
+const txP=(k,def)=>{const o=G.sx?.t?.[k];return Array.isArray(o)&&o[0]?String(G.n.length==1&&o[1]||o[0]):def},br=s=>esc(s).replace(/\n/g,'<br>'),PO=new Map;let hPret=Promise.resolve();
+// une photo déjà vue est gardée sur l'appareil : elle s'affiche aussitôt à la visite suivante
+async function photoS(h){const u='https://photo.invalid/'+h;let c=null;try{c=await caches.open('am-photos');const r=await c.match(u);if(r)return URL.createObjectURL(await r.blob())}catch{}
+ const s=await photo(h);if(s&&c)try{await c.put(u,new Response(await(await fetch(s)).blob()))}catch{}return s}
+async function posePhoto(el,o){const im=el.tagName=='IMG';if(!PO.has(el))PO.set(el,{s:el.getAttribute('style')||'',src:el.getAttribute('src'),a:el.getAttribute(im?'alt':'aria-label')||'',st:el.style.transform});const P=PO.get(el);
+ const rendre=()=>{if(im){if(el.getAttribute('src')!=P.src)el.src=P.src}else el.style.backgroundImage='';el.style[im?'objectPosition':'backgroundPosition']='';el.style.visibility='';el.setAttribute(im?'alt':'aria-label',P.a)};
+ if(!Array.isArray(o)||!/^[0-9a-f]{12}$/.test(o[0])){if(el.dataset.h){delete el.dataset.h;rendre()}return}
+ const pos=(+o[1]||0)+'% '+(+o[2]||0)+'%',mot=String(o[3]||'');
+ if(el.dataset.h!=o[0]){el.dataset.h=o[0];el.style.visibility='hidden';const s=await photoS(o[0]).catch(()=>'');if(el.dataset.h!=o[0])return;if(!s){delete el.dataset.h;return rendre()}
+  try{const m=new Image;m.src=s;await m.decode();if(el.dataset.h!=o[0])return}catch{delete el.dataset.h;return rendre()}
+  if(im)el.src=s;else el.style.backgroundImage='url("'+s+'")';el.style.visibility=''}
+ el.style[im?'objectPosition':'backgroundPosition']=pos;el.setAttribute(im?'alt':'aria-label',mot)}
+function perso(){for(const el of document.querySelectorAll('[data-k]')){const k=el.dataset.k;if(k=='m'||k=='p')continue;if(!PO.has(k))PO.set(k,el.innerHTML);const v=txP(k,'');if(!v){if(el.dataset.ch){delete el.dataset.ch;el.innerHTML=PO.get(k)}continue}el.dataset.ch=1;if(el.classList.contains('rv'))rv(el,br(v));else el.innerHTML=br(v)}
+ for(const el of document.querySelectorAll('[data-p]')){const r=posePhoto(el,G.sx?.p?.[el.dataset.p]);if(el.id=='hvue')hPret=Promise.race([r,new Promise(f=>setTimeout(f,6000))])}}
+document.addEventListener('am-sx',e=>{if(G){G.sx=e.detail;montrer(0)}});
 function site(){const n=G.n,dts=dates(G.m,G.pj.some(Boolean));
  $('hpour').textContent=et(n)+',';$('hdate').textContent=dts;
  const tx=[G.t=='w'?"On se marie, et on vous veut avec nous du premier au dernier verre : à la mairie le vendredi, à la fête le samedi, au brunch le dimanche.":G.t=='s'?"On se marie, et on a très envie de vous avoir avec nous, de la cérémonie du samedi jusqu'au brunch du dimanche.":G.t=='d'?"On se marie, et on a très envie de vous avoir avec nous samedi, de la cérémonie jusqu'au bout de la nuit.":"On se marie, et on serait très heureux de vous avoir à nos côtés pour la cérémonie, puis pour trinquer ensemble.","Tout a pris un autre tournant à Bali, à la fin de l'été 2026, avec une question et un oui. Il nous reste à le fêter avec vous, en Normandie."];
- let i=0;$('motp').innerHTML=tx.map(p=>'<span class="pa">'+(G.n.length==1?tuTxt(p):p).split(' ').map(w=>`<i style="--i:${i++}">${esc(w)}</i>`).join(' ')+'</span>').join('');$('motp').style.setProperty('--n',i);
+ let i=0;tx[0]=txP('m'+G.t,tx[0]);tx[1]=txP('m2',tx[1]);$('motp').innerHTML=tx.map(p=>'<span class="pa">'+(G.n.length==1?tuTxt(p):p).split(' ').map(w=>`<i style="--i:${i++}">${esc(w)}</i>`).join(' ')+'</span>').join('');$('motp').style.setProperty('--n',i);
  const d0=new Date;d0.setHours(0,0,0,0);const jd=Math.max(0,Math.round((new Date(2028,6,G.pj.some(Boolean)?13:G.m.includes('civ')?14:G.m.includes('cer')||G.m.includes('din')?15:16)-d0)/864e5));$('jj').dataset.n=jd;$('jj').parentNode.dataset.n=jd;$('jj').textContent=jd;
- rv($('ptitre'),G.t=='c'?'Votre après-midi<br>avec nous':G.t=='d'?'Votre samedi<br>avec nous':'Votre week\u2011end<br>avec nous');
+ rv($('ptitre'),G.t=='c'?'Votre après-midi<br>avec nous':G.t=='d'?'Votre samedi<br>avec nous':'Votre week\u2011end<br>avec nous');{const k=G.t=='s'?'pw':'p'+G.t;if(G.sx?.t?.[k])rv($('ptitre'),br(txP(k,'')))}perso();
  const pj=prog(G.g);{const x=!pj.length||!BQ('programme');$('programme').hidden=x;nav.querySelector('[href="#programme"]').hidden=x;}$('jours').innerHTML=pj.map(j=>`<article class="jour"><header>${j.n&&`<p class="num">${j.n}</p>`}<p class="jn">${esc(j.j)}<span class="cap">${esc(j.c)}</span></p></header><ol class="fil">${j.i.map(l=>`<li>${l.h&&`<time>${esc(l.h)}</time>`}<h3>${esc(l.t)}</h3>${l.x&&`<p>${esc(l.x)}</p>`}</li>`).join('')}</ol></article>`).join('');
  DYN=[];if(!RM)document.querySelectorAll('.fil').forEach(f=>add(DYN,f,(r,vh)=>cl((vh*.64-r.top)/r.height),(s,el)=>{el.style.setProperty('--p',s.toFixed(4));for(const li of el.children)li.classList.toggle('lu',li.offsetTop<=s*el.offsetHeight+6)}));
  $('soir').hidden=G.t=='c';faq(pj);infos();
@@ -459,7 +475,7 @@ const pret=Promise.race([Promise.all([document.fonts?.ready,ph.decode?.().catch(
 // affiche le site pour le foyer courant ; frais = première fois, on rejoue l'ouverture
 function montrer(frais){$('porte').hidden=true;$('site').hidden=false;tuStop();site();if(DEMO)menu();tutoyer();if(!frais)return;const id=cur;
  clearTimeout(tm);$('site').classList.remove('in');window.scrollTo(0,0);FX.forEach(f=>f.s=null);onS();
- pret.then(()=>{clearTimeout(tm);tm=setTimeout(()=>cur==id&&$('site').classList.add('in'),1000)})}
+ pret.then(()=>hPret).then(()=>{clearTimeout(tm);tm=setTimeout(()=>cur==id&&$('site').classList.add('in'),1000)})}
 function go(id){cur=id;G=base.find(g=>g.id==id);montrer(1)}
 $('qui').onchange=e=>go(e.target.value);
 // l'écran d'accueil quand il n'y a pas d'invitation à montrer
