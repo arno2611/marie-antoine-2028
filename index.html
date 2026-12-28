@@ -217,7 +217,7 @@ button:disabled{opacity:.55;cursor:default;transform:none}
 #patience{position:absolute;left:16px;right:16px;top:calc(50% + min(15svh,110px) + 22px);margin:0;text-align:center;font:500 12px/1.6 var(--tx);letter-spacing:.24em;text-transform:uppercase;color:var(--ol);opacity:0;transition:opacity .7s;pointer-events:none;z-index:3}#patience.on{opacity:1}#site.in #patience{opacity:0}#patience::after{content:"";display:block;width:56px;height:1px;margin:14px auto 0;background:var(--or);animation:pat 1.9s cubic-bezier(.65,0,.35,1) infinite}@keyframes pat{0%{transform:scaleX(0);transform-origin:0 50%}50%{transform:scaleX(1);transform-origin:0 50%}50.01%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}@media(prefers-reduced-motion:reduce){#patience::after{animation:none}}#site.charge>:not(#hero){display:none}
 .ctg+.ctg{margin-top:26px}.cb{display:flex;flex-wrap:wrap;gap:10px}.cb button{min-height:48px;padding:9px 20px;border:1px solid #262b1c55;border-radius:999px;background:none;color:inherit;font:inherit;font-size:17px;line-height:1.25;text-transform:none;letter-spacing:0;cursor:pointer;transition:background .25s,color .25s,border-color .25s}.cb button::before{content:"+";margin-right:9px;opacity:.7}.cb button.ok{background:#5d6146;border-color:#5d6146;color:#f3f1e9}.cb button.ok::before{content:"\2713";opacity:1}.cb button[aria-expanded=true]:not(.ok){border-color:#262b1c;box-shadow:inset 0 0 0 1px #262b1c}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.recap small{font-size:15px;color:#555a41}
 </style>
-<section id="porte" hidden><div><svg class="lgo" viewBox="0 0 1507 1561" aria-hidden="true"><use href="#mono-am"/></svg><h2 id="pt" tabindex="-1"></h2><p id="pp"></p><form id="pf" novalidate><label class="f"><span>Votre code d'invitation</span><input id="pc" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"></label><button>Ouvrir mon invitation</button></form><button id="pr" hidden>Réessayer</button></div></section>
+<div id="suite" hidden></div><section id="porte" hidden><div><svg class="lgo" viewBox="0 0 1507 1561" aria-hidden="true"><use href="#mono-am"/></svg><h2 id="pt" tabindex="-1"></h2><p id="pp"></p><form id="pf" novalidate><label class="f"><span>Votre code d'invitation</span><input id="pc" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"></label><button>Ouvrir mon invitation</button></form><button id="pr" hidden>Réessayer</button></div></section>
 <div id="demo" hidden><span>Maquette</span><select id="qui" aria-label="Voir le site comme"></select></div>
 
 <script>{
@@ -316,7 +316,7 @@ ERR.indisponible=ERR.erreur;ERR.refus=ERR.incomplet;
 const numero=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return'e-'+[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 // installe l'invitation reçue du service, avec la dernière réponse connue du foyer
 const adapter=(d,av)=>{d.p=G.pid.map((id,i)=>{const k=av.pid.indexOf(id),x=k<0?null:d.p[k];if(!x)return{v:null,m:[...G.pm[i]]};const m=(x.m||[]).filter(y=>G.pm[i].includes(y));if(!G.a[i]){delete x.acc;delete x.accn;delete x.rga}if(!G.k[i]){delete x.age;delete x.ke}if(!G.pj[i])delete x.j;return{...x,m:m.length?m:[...G.pm[i]],v:x.v&&!m.length?null:x.v}});if(d.l=='dom'&&G.r!=av.r)d.l='';if(!G.r||G.r!=av.r)delete d.ch;delete d._n;return d};
-function poser(j,o){const av=G&&G.id==j?G:null;let maj=0;G=foyerDe(j,o.inv.p,o.inv.r,o.inv.s,o.inv.g);G.fq=hr(o.inv.fq);G.ip=hr(o.inv.ip);G.bq=o.inv.et;G.ch=hr(o.inv.ch);G.sx=hr(o.inv.sx);G.qs=o.inv.qs;LIM=/^\d{4}-\d\d-\d\d$/.test(o.inv.lim)?o.inv.lim:LIM;FERME=o.inv.clos!=null?(o.inv.clos?1:0):jourP()>LIM?1:0;delete S.r[j];chg[j]=0;const rc=o.rep?.recu||'';if(D[j]&&B[j]!=null&&B[j]!==rc){delete D[j];delete B[j];edit[j]=0;ecrire('am-d-'+j,null);vieux[j]=1}if(av&&av.s!=G.s&&D[j]){adapter(D[j],av);maj=1}
+function poser(j,o){const av=G&&G.id==j?G:null;let maj=0;G=foyerDe(j,o.inv.p,o.inv.r,o.inv.s,o.inv.g);G.fq=hr(o.inv.fq);G.ip=hr(o.inv.ip);G.bq=o.inv.et;G.ch=hr(o.inv.ch);G.sx=hr(o.inv.sx);G.qs=o.inv.qs;LIM=/^\d{4}-\d\d-\d\d$/.test(o.inv.lim)?o.inv.lim:LIM;FERME=o.inv.clos!=null?(o.inv.clos?1:0):jourP()>LIM?1:0;G.brut=o;delete S.r[j];chg[j]=0;const rc=o.rep?.recu||'';if(D[j]&&B[j]!=null&&B[j]!==rc){delete D[j];delete B[j];edit[j]=0;ecrire('am-d-'+j,null);vieux[j]=1}if(av&&av.s!=G.s&&D[j]){adapter(D[j],av);maj=1}
  const br=lire('am-d-'+j);if(!D[j]&&br?.d&&br.s==G.s&&br.d.p?.length==G.n.length){if(br.b==null||br.b===rc){D[j]=br.d;B[j]=br.b??null}else{ecrire('am-d-'+j,null);vieux[j]=1}}
  if(o.rep?.r){const x=duFil(o.rep.r);if(x.aRevoir||o.rep.s!=o.inv.s){chg[j]=1;D[j]??=x.d}else S.r[j]={...x.d,le:o.rep.le,cm:o.rep.cm?1:0};if(D[j]&&!chg[j])edit[j]=1}if(maj)chg[j]=1;if(FERME){delete D[j];delete B[j];edit[j]=0;chg[j]=0;vieux[j]=0;ecrire('am-d-'+j,null);if(o.rep?.r&&!S.r[j]){const x=duFil(o.rep.r);if(x.d)S.r[j]={...x.d,le:o.rep.le,cm:o.rep.cm?1:0}}}if(D[j]&&B[j]==null)B[j]=rc;if(!S.r[j])vieux[j]=0}
 const IPX=[];
@@ -483,14 +483,26 @@ function menu(){const nom={k7q2:'tout le week-end, avec chambre',p4xd:"samedi et
 let tm=0;const ph=new Image;ph.src='photo-1.jpg';
 const pret=Promise.race([Promise.all([document.fonts?.ready,ph.decode?.().catch(()=>{})]),new Promise(r=>setTimeout(r,2500))]);
 // affiche le site pour le foyer courant ; frais = première fois, on rejoue l'ouverture
-function montrer(frais){$('porte').hidden=true;$('site').hidden=false;tuStop();site();if(DEMO)menu();tutoyer();if(!frais)return;const id=cur;
+// les quatre temps du site : le questionnaire (''), puis « avant », « pendant » et « après ». Le service en donne les heures (tp), le changement se fait tout seul, même page ouverte
+const phase=()=>{const T=G?.brut?.inv?.tp,n=Date.now();return!Array.isArray(T)||n<T[0]?'':n<T[1]?'avant':n<T[2]?'pendant':'apres'};let phV='',pgP=0;
+const js=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)}),pages=()=>pgP||=Promise.all([js('plan.js?v=9877b0f3'),js('pages.js?v=9877b0f3')]).catch(()=>{pgP=0;throw 0});
+const ecrit=async(k,t,n)=>{const m=qpMel();if(k=='q'&&!m)return{e:'mail'};try{return await appel(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({question:1,i:cur,n,t,m,...(k=='q'?{}:{k})})},25000)}catch{return{}}};
+async function suitePage(frais){const id=cur,p=phase();try{await pages()}catch{if(cur==id)montrerQ(frais);return}if(cur!=id)return;const o=G.brut,i=o.inv;if(phV!=p)frais=1;phV=p;
+ PAGES.montrer($('suite'),{i:id,ph:p,inv:{...i,g:hr(i.g||[]),fq:hr(i.fq),ip:hr(i.ip),ch:hr(i.ch),vn:hr(i.vn)},rep:o.rep,R,lim:new Date(LIM+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),limISO:LIM,dec:+i.tp[3]||0,arrivee:L=>arrivee(prog(L)),photo,envoyer:ecrit});
+ $('porte').hidden=true;$('site').hidden=true;$('suite').hidden=false;if(frais)window.scrollTo(0,0)}
+// relit le service sans rien faire bouger à l'écran : à l'heure d'un changement de page, et au retour sur le site (au plus une fois par minute)
+let relu=0;async function relire(){const j=cur;relu=Date.now();const o=await charger(j);if(cur!=j||!o.ok||envoi||!G?.brut)return;const a=JSON.stringify([plusP(G.brut),G.brut.rep?.recu]);ecrire('am-i-'+j,{inv:o.inv,rep:o.rep});poser(j,o);if(phV!=phase()||a!=JSON.stringify([plusP(o),o.rep?.recu]))montrer(0)}
+setInterval(()=>{if(!G?.brut||document.hidden||envoi||!$('porte').hidden)return;const p=phase();if(p&&p!=phV)relire();else if(p)window.PAGES?.minute()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G?.brut&&!envoi&&phase()&&$('porte').hidden&&Date.now()-relu>60000)relire()});
+function montrer(frais){if(phase())return suitePage(frais);$('suite').hidden=true;phV='';montrerQ(frais)}
+function montrerQ(frais){$('porte').hidden=true;$('site').hidden=false;tuStop();site();if(DEMO)menu();tutoyer();if(!frais)return;const id=cur;
  clearTimeout(tm);$('site').classList.remove('in');window.scrollTo(0,0);FX.forEach(f=>f.s=null);onS();
  pret.then(()=>hPret).then(()=>{clearTimeout(tm);tm=setTimeout(()=>cur==id&&$('site').classList.add('in'),1000)})}
 function go(id){cur=id;G=base.find(g=>g.id==id);montrer(1)}
 $('qui').onchange=e=>go(e.target.value);
 // l'écran d'accueil quand il n'y a pas d'invitation à montrer
 const PORTE={vide:['Bienvenue',"Pour ouvrir votre invitation, utilisez le lien ou le QR code que nous vous avons envoyé. Vous pouvez aussi taper votre code ici."],inconnu:["Ce lien n'est pas reconnu","Vérifiez le code de votre invitation. S'il ne fonctionne toujours pas, écrivez-nous : on vous le renvoie."],reseau:["Votre invitation n'a pas pu se charger","Vérifiez votre connexion à Internet, puis réessayez."]};
-function porte(k,j){$('site').hidden=true;$('porte').hidden=false;$('pt').textContent=PORTE[k][0];$('pp').textContent=PORTE[k][1];$('pf').hidden=k=='reseau';$('pr').hidden=k!='reseau';$('pr').onclick=()=>ouvrir(j);window.scrollTo(0,0);if(k!='vide')$('pt').focus()}
+function porte(k,j){$('site').hidden=true;$('suite').hidden=true;$('porte').hidden=false;$('pt').textContent=PORTE[k][0];$('pp').textContent=PORTE[k][1];$('pf').hidden=k=='reseau';$('pr').hidden=k!='reseau';$('pr').onclick=()=>ouvrir(j);window.scrollTo(0,0);if(k!='vide')$('pt').focus()}
 const net=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24);
 $('pf').onsubmit=e=>{e.preventDefault();const j=net($('pc').value);if(!j)return $('pc').focus();try{history.replaceState(null,'','?i='+j)}catch{}ouvrir(j)};
 let patT=[];function patience(on){const s=$('site');let p=$('patience');patT.forEach(clearTimeout);patT=[];
@@ -498,10 +510,11 @@ let patT=[];function patience(on){const s=$('site');let p=$('patience');patT.for
  if(!p){p=document.createElement('p');p.id='patience';p.setAttribute('role','status');$('hero').querySelector('.stage').append(p)}
  s.classList.add('charge');s.setAttribute('aria-busy','true');p.textContent='';
  patT=[setTimeout(()=>{p.textContent='Votre invitation arrive…';p.classList.add('on')},900),setTimeout(()=>{p.textContent='La connexion est lente, encore un instant…'},9000)]}
+const plusP=o=>['tp','tb','aj','ct','vn','fq','ip','et','ch','qs','g'].map(k=>o.inv?.[k]??0).concat(phase());
 async function ouvrir(j){cur=j;vu=0;const c=lire('am-i-'+j);
  if(c?.inv?.p){poser(j,c);montrer(1);vu=1}else{$('porte').hidden=true;$('site').hidden=false;$('site').classList.remove('in');patience(1)}
  const o=await charger(j);if(cur!=j)return;patience(0);
- if(o.ok){const av=vu&&JSON.stringify([G.s,G.n,G.rx,c.rep?.recu,G.g,c.inv?.fq,c.inv?.ip,G.bq,c.inv?.ch,G.qs,c.inv?.clos?1:0,c.inv?.lim||'']);ecrire('am-i-'+j,{inv:o.inv,rep:o.rep});if(av===JSON.stringify([o.inv.s,o.inv.p.map(p=>String(p.n)),(o.inv.r||[]).filter(k=>R[k]),o.rep?.recu,foyerDe(j,o.inv.p,o.inv.r,o.inv.s,o.inv.g).g,o.inv.fq,o.inv.ip,o.inv.et,o.inv.clos?1:0,o.inv.lim||'']))return;
+ if(o.ok){const av=vu&&JSON.stringify([G.s,G.n,G.rx,c.rep?.recu,G.g,c.inv?.fq,c.inv?.ip,G.bq,c.inv?.ch,G.qs,c.inv?.clos?1:0,c.inv?.lim||'',plusP(c)]);ecrire('am-i-'+j,{inv:o.inv,rep:o.rep});if(av===JSON.stringify([o.inv.s,o.inv.p.map(p=>String(p.n)),(o.inv.r||[]).filter(k=>R[k]),o.rep?.recu,foyerDe(j,o.inv.p,o.inv.r,o.inv.s,o.inv.g).g,o.inv.fq,o.inv.ip,o.inv.et,o.inv.clos?1:0,o.inv.lim||'',plusP(o)]))return;
   if(envoi)return;poser(j,o);montrer(!vu);vu=1}
  else if(o.e=='inconnu'){ecrire('am-i-'+j,null);ecrire('am-d-'+j,null);porte('inconnu')}
  else if(!vu)porte('reseau',j)}
