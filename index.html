@@ -367,7 +367,7 @@ async function posePhoto(el,o){const im=el.tagName=='IMG';if(!PO.has(el))PO.set(
  el.style[im?'objectPosition':'backgroundPosition']=pos;el.setAttribute(im?'alt':'aria-label',mot)}
 function perso(){for(const el of document.querySelectorAll('[data-k]')){const k=el.dataset.k;if(k=='m'||k=='p')continue;if(!PO.has(k))PO.set(k,el.innerHTML);const v=txP(k,'');if(!v){if(el.dataset.ch){delete el.dataset.ch;el.innerHTML=PO.get(k)}continue}el.dataset.ch=1;if(el.classList.contains('rv'))rv(el,br(v));else el.innerHTML=br(v)}
  for(const el of document.querySelectorAll('[data-p]')){const r=posePhoto(el,G.sx?.p?.[el.dataset.p]);if(el.id=='hvue')hPret=Promise.race([r,new Promise(f=>setTimeout(f,6000))])}}
-document.addEventListener('am-sx',e=>{if(G){G.sx=hr(e.detail);montrer(0)}});
+document.addEventListener('am-sx',e=>{if(G){G.sx=hr(e.detail);G.brut.inv.sx=e.detail||undefined;montrer(0)}});
 function site(){const n=G.n,dts=dates(G.m,G.pj.some(Boolean));
  $('hpour').textContent=et(n)+',';$('hdate').textContent=dts;
  const tx=[G.t=='w'?"On se marie, et on vous veut avec nous du premier au dernier verre : à la mairie le vendredi, à la fête le samedi, au brunch le dimanche.":G.t=='s'?"On se marie, et on a très envie de vous avoir avec nous, de la cérémonie du samedi jusqu'au brunch du dimanche.":G.t=='d'?"On se marie, et on a très envie de vous avoir avec nous samedi, de la cérémonie jusqu'au bout de la nuit.":"On se marie, et on serait très heureux de vous avoir à nos côtés pour la cérémonie, puis pour trinquer ensemble.","Tout a pris un autre tournant à Bali, à la fin de l'été 2026, avec une question et un oui. Il nous reste à le fêter avec vous, en Normandie."];
@@ -485,10 +485,10 @@ const pret=Promise.race([Promise.all([document.fonts?.ready,ph.decode?.().catch(
 // affiche le site pour le foyer courant ; frais = première fois, on rejoue l'ouverture
 // les quatre temps du site : le questionnaire (''), puis « avant », « pendant » et « après ». Le service en donne les heures (tp), le changement se fait tout seul, même page ouverte
 const phase=()=>{const T=G?.brut?.inv?.tp,n=Date.now();return!Array.isArray(T)||n<T[0]?'':n<T[1]?'avant':n<T[2]?'pendant':'apres'};let phV='',pgP=0;
-const js=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)}),pages=()=>pgP||=Promise.all([js('plan.js?v=f0e29edc'),js('pages.js?v=f0e29edc')]).catch(()=>{pgP=0;throw 0});
+const js=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)}),pages=()=>pgP||=Promise.all([js('plan.js?v=ec2fe5de'),js('pages.js?v=ec2fe5de')]).catch(()=>{pgP=0;throw 0});
 const ecrit=async(k,t,n)=>{const m=qpMel();if(k=='q'&&!m)return{e:'mail'};try{return await appel(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({question:1,i:cur,n,t,m,...(k=='q'?{}:{k})})},25000)}catch{return{}}};
 async function suitePage(frais){const id=cur,p=phase();try{await pages()}catch{if(cur==id)montrerQ(frais);return}if(cur!=id)return;const o=G.brut,i=o.inv;if(phV!=p)frais=1;phV=p;
- PAGES.montrer($('suite'),{i:id,ph:p,inv:{...i,g:hr(i.g||[]),fq:hr(i.fq),ip:hr(i.ip),ch:hr(i.ch),vn:hr(i.vn)},rep:o.rep,R,lim:new Date(LIM+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),limISO:LIM,dec:+i.tp[3]||0,arrivee:L=>arrivee(prog(L)),photo,envoyer:ecrit});
+ try{PAGES.montrer($('suite'),{i:id,ph:p,inv:{...i,g:hr(i.g||[]),fq:hr(i.fq),ip:hr(i.ip),ch:hr(i.ch),vn:hr(i.vn),sx:hr(i.sx)},rep:o.rep,R,lim:new Date(LIM+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),limISO:LIM,dec:+i.tp[3]||0,arrivee:L=>arrivee(prog(L)),photo:photoS,envoyer:ecrit})}catch(e){console.error(e);$('suite').hidden=true;return montrerQ(frais)}
  $('porte').hidden=true;$('site').hidden=true;$('suite').hidden=false;if(frais)window.scrollTo(0,0)}
 // relit le service sans rien faire bouger à l'écran : à l'heure d'un changement de page, et au retour sur le site (au plus une fois par minute)
 let relu=0;async function relire(){const j=cur;relu=Date.now();const o=await charger(j);if(cur!=j||!o.ok||envoi||!G?.brut)return;const a=JSON.stringify([plusP(G.brut),G.brut.rep?.recu]);ecrire('am-i-'+j,{inv:o.inv,rep:o.rep});poser(j,o);if(phV!=phase()||a!=JSON.stringify([plusP(o),o.rep?.recu]))montrer(0)}
@@ -510,7 +510,7 @@ let patT=[];function patience(on){const s=$('site');let p=$('patience');patT.for
  if(!p){p=document.createElement('p');p.id='patience';p.setAttribute('role','status');$('hero').querySelector('.stage').append(p)}
  s.classList.add('charge');s.setAttribute('aria-busy','true');p.textContent='';
  patT=[setTimeout(()=>{p.textContent='Votre invitation arrive…';p.classList.add('on')},900),setTimeout(()=>{p.textContent='La connexion est lente, encore un instant…'},9000)]}
-const plusP=o=>['tp','tb','aj','ct','vn','fq','ip','et','ch','qs','g'].map(k=>o.inv?.[k]??0).concat(phase());
+const plusP=o=>['tp','tb','aj','ct','vn','fq','ip','et','ch','qs','g','sx'].map(k=>o.inv?.[k]??0).concat(phase());
 async function ouvrir(j){cur=j;vu=0;const c=lire('am-i-'+j);
  if(c?.inv?.p){poser(j,c);montrer(1);vu=1}else{$('porte').hidden=true;$('site').hidden=false;$('site').classList.remove('in');patience(1)}
  const o=await charger(j);if(cur!=j)return;patience(0);
