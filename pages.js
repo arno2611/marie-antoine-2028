@@ -16,8 +16,8 @@ const LIEUX={jardin:['ev10','ev11','p35','50% 45%'],grange:['ev12','ev13','p36',
 // le programme vient du carnet : mêmes lignes, mêmes textes que sur le site
 const es=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 function programme(q,t){const m={jeudi:'MVSB',vendredi:'MVSB',brunch:'VSB',samedi:'VS',vin:'V'}[q]||'',L=[...(q=='jeudi'?(PROG.gj||[]).filter(l=>!l.e||l.e==(t?1:2)):[]),...(PROG.g||[]).filter(l=>m.includes(l.m))];
- // pas invité au dîner : le vin d'honneur dit jusqu'à quelle heure (sur le vrai site, le service l'a déjà ajouté)
- if(q=='vin'){const d=(PROG.g||[]).find(l=>l.m=='S'),i=L.findLastIndex(l=>l.m=='V');if(i>=0&&d&&/^\d{1,2}\s?h/.test(d.h)&&d.j==L[i].j)L[i]={...L[i],x:(L[i].x?L[i].x+' ':'')+"Jusqu'à "+hr(d.h)+'.'}}
+ // pas invité au dîner : une étape de plus dit la fin du vin d'honneur (sur le vrai site, le service l'a déjà ajouté)
+ if(q=='vin'){const d=(PROG.g||[]).find(l=>l.m=='S'),i=L.findLastIndex(l=>l.m=='V');if(i>=0&&d&&/^\d{1,2}\s?h/.test(d.h)&&d.j==L[i].j)L.splice(i+1,0,{...L[i],h:d.h,t:/^Le /.test(L[i].t)?'La fin du '+L[i].t.slice(3):'La fin',x:''})}
  return jours(L)}
 function jours(L){const P={};for(const l of L){const j=(/\d+/.exec(l.j)||[])[0];if(j)(P[j]??=[]).push([es(l.h),es(l.t),es(l.x),j==15&&!P[j].length?1:0])}P.L=L;Object.defineProperty(P,'L',{enumerable:false});return P}
 const img=(f,pos,h,alt,arc)=>`<div class="${arc?'arc':''}"${PHT[f]?` data-p="${f}"`:''} role="img" aria-label="${alt}" style="height:${h}px;background:url(${PHT[f]?''+PHT[f]+'.jpg':f}) ${pos}/cover"></div>`;
