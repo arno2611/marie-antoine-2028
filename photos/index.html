@@ -17,6 +17,7 @@ button:active,.bt:active{transform:scale(.96)}:focus-visible{outline:2px solid v
 #depot .ch{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:22px;cursor:pointer;min-height:44px;text-align:left}
 #depot input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:0;border:1px solid #f3f1e999;border-radius:50%;cursor:pointer;display:grid;place-items:center}#depot input[type=checkbox]:checked{background:var(--oc);border-color:var(--oc)}#depot input[type=checkbox]:checked::after{content:"";width:11px;height:6px;border:solid var(--nu);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
 input[type=text]{font:400 20px/1.4 var(--tx);width:100%;max-width:340px;padding:12px 0;border:0;border-bottom:1px solid #f3f1e999;border-radius:0;background:none;color:inherit;text-align:center;display:block;margin:8px auto 26px}label.q{display:block}
+#mot{max-width:560px;margin:34px auto 0}#mot textarea{font:400 19px/1.5 var(--tx);width:100%;min-height:58px;padding:12px 2px;border:0;border-bottom:1px solid #f3f1e999;border-radius:0;background:none;color:inherit;text-align:center;display:block;margin-top:6px;resize:none;field-sizing:content}#mot textarea::placeholder{color:#f3f1e980}#mot .lien{margin-top:10px}#mot p{color:#dcdccb;margin-top:12px}
 #suivi{max-width:560px;margin:40px auto 0}#suivi .gd{font:400 30px/1.25 var(--ti)}#suivi .pt{color:#dcdccb;margin-top:8px}
 .fil{height:2px;background:#f3f1e933;margin:22px 0 0;overflow:hidden}.fil i{display:block;height:100%;background:var(--oc);width:100%;transform-origin:0 50%;transform:scaleX(0);transition:transform .5s var(--e)}
 #album{padding:84px max(20px,calc((100% - 1320px)/2)) 120px}#album h2{font-size:clamp(36px,5vw,68px);line-height:1.1}#album .n{color:var(--gr);margin-top:10px}
@@ -33,7 +34,8 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-
 <header id="tete"><img src="monogramme.svg" alt="Antoine et Marie"><h1 id="h">Vos photos, nos souvenirs</h1><p class="s" id="s" role="status">Un instant…</p>
 <form id="code" hidden><label class="q" for="ci">Le code de l'invitation</label><input id="ci" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"><button>Continuer</button></form>
 <div id="depot" hidden><div id="qui" hidden><label class="q" for="nm">Votre prénom</label><input id="nm" type="text" autocomplete="given-name" maxlength="40"></div>
-<input id="fi" type="file" multiple accept="image/*,video/*" hidden><button id="ch" type="button">Choisir des photos</button>
+<div id="mot"><label class="q" for="mo" id="ml">Un petit mot pour nous, si vous voulez</label><textarea id="mo" rows="2" maxlength="800"></textarea><button class="lien" id="me" type="button" hidden>Envoyer mon mot</button><p id="mk" role="status"></p></div>
+<input id="fi" type="file" multiple accept="image/*,video/*" hidden><button id="ch" type="button" style="margin-top:30px">Choisir des photos</button>
 <label class="ch"><input id="pt" type="checkbox" checked><span>Les montrer aussi aux autres invités</span></label></div>
 <div id="suivi" hidden><p class="gd" id="sg" role="status"></p><div class="fil"><i id="sb"></i></div><p class="pt" id="sp"></p><button id="re" type="button" style="margin-top:22px" hidden>Réessayer</button></div></header>
 <main id="album" hidden><h2>L'album de tous</h2><p class="n" id="n"></p><div id="gal"></div><div id="bas" style="height:1px"></div></main>
@@ -56,7 +58,15 @@ async function ouvrir(){
  M=o;tu=o.seul;LOTS=o.lots;garde.met('am-photos',I);$('code').hidden=true;
  $('h').textContent=d('Tes photos, nos souvenirs','Vos photos, nos souvenirs');
  $('s').textContent=o.maries?`Il reste ${o.place.libre==null?'toute la place voulue':octets(o.place.libre)+' sur '+octets(o.place.total)} dans votre Google Drive. Les vidéos complètes sont là-bas aussi.`:d('Dépose ici tout ce que tu as, les floues aussi. Photos et vidéos nous arrivent en pleine qualité.','Déposez ici tout ce que vous avez, les floues aussi. Photos et vidéos nous arrivent en pleine qualité.');
- $('depot').hidden=false;$('qui').hidden=!o.tables;if(o.tables)$('nm').value=garde.lit('am-prenom');montrer()}
+ $('depot').hidden=false;$('qui').hidden=!o.tables;if(o.tables)$('nm').value=garde.lit('am-prenom');
+ $('mot').hidden=!!o.maries;$('ml').textContent=d('Un petit mot pour nous, si tu veux','Un petit mot pour nous, si vous voulez');$('mo').placeholder=d('Il part avec tes photos, nous seuls le lirons','Il part avec vos photos, nous seuls le lirons');if(!$('mo').value)$('mo').value=garde.lit('am-mot');motVu();montrer()}
+// le petit mot : il part tout seul quand les photos sont arrivées, ou seul avec son bouton ; gardé sur l'appareil tant qu'il n'est pas arrivé
+let motN='',motE=false;const numero=()=>(crypto.randomUUID?.()||String(Math.random())+Date.now()).replace(/[^a-z0-9]/g,'').slice(0,20).padEnd(8,'0'),motVu=()=>{$('me').hidden=motE||actif||$('mo').value.trim().length<2};
+$('mo').oninput=()=>{motN='';$('mk').textContent='';garde.met('am-mot',$('mo').value);motVu()};
+async function motPart(){const t=$('mo').value.trim();if(t.length<2||motE||M.maries)return;if(M.tables&&!$('nm').value.trim()){$('nm').focus();$('nm').placeholder='Pour savoir qui remercier';return}
+ motE=true;motVu();$('mk').textContent='Le mot part…';motN||=numero();const o=await appel('',{album:'mot',i:I,n:motN,nom:$('nm').value.trim(),t},4);motE=false;
+ if(o.ok){if($('mo').value.trim()==t){$('mo').value='';garde.met('am-mot','')}motN='';$('mk').textContent=d('Ton mot est arrivé, merci !','Votre mot est arrivé, merci !')}else $('mk').textContent=o.e=='trop'?d('Tu nous as déjà beaucoup écrit : réessaie dans quelques heures.','Vous nous avez déjà beaucoup écrit : réessayez dans quelques heures.'):d("Ton mot n'est pas parti. Il est gardé ici, réessaie dans un instant.","Votre mot n'est pas parti. Il est gardé ici, réessayez dans un instant.");motVu()}
+$('me').onclick=motPart;
 function demander(faux){$('s').textContent=faux?"Ce code n'est pas reconnu. Vérifiez-le sur votre faire-part.":'Ouvrez le lien de votre invitation, ou tapez le code écrit sur votre faire-part.';$('code').hidden=false}
 $('code').onsubmit=e=>{e.preventDefault();I=pr($('ci').value);if(I){$('s').textContent='Un instant…';ouvrir()}};
 
@@ -99,7 +109,7 @@ function etat(msg){const n=file.length,a=file.filter(x=>x.ok).length,T=file.redu
  if(msg){$('sg').textContent=msg[0];$('sp').textContent=msg[1]||'';return}
  $('sg').textContent=a==n?`C'est arrivé, merci !`:`${a} sur ${n} ${a>1?'envoyées':'envoyée'}`;
  $('sp').textContent=a==n?`${n>1?`Les ${n} sont`:'Elle est'} chez nous.`:d('Garde cette page ouverte.','Gardez cette page ouverte.')}
-addEventListener('beforeunload',e=>{if(actif)e.preventDefault()});
+addEventListener('beforeunload',e=>{if(actif||motE)e.preventDefault()});
 const envoyer=(u,corps,plage,suivi)=>new Promise(ok=>{const x=new XMLHttpRequest;x.open('PUT',u);x.setRequestHeader('Content-Range',plage);x.timeout=corps?600000:30000;if(suivi)x.upload.onprogress=e=>suivi(e.loaded);x.onload=()=>{let id='';try{id=JSON.parse(x.responseText).id}catch{}const r=/-(\d+)$/.exec(x.getResponseHeader('Range')||'');ok({c:x.status,id,vu:r?+r[1]+1:null})};x.onerror=x.ontimeout=()=>ok({c:0});x.send(corps)});
 async function un(x){let deb=0,rate=0;const n=x.f.size;
  while(true){const fin=Math.min(n,deb+BLOC),r=await envoyer(x.u,x.f.slice(deb,fin),`bytes ${deb}-${fin-1}/${n}`,o=>{x.fait=deb+Math.min(o,fin-deb);etat()});
@@ -112,14 +122,14 @@ async function un(x){let deb=0,rate=0;const n=x.f.size;
 async function mini(x){const dess=(s,w,h)=>{const k=Math.min(1,420/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,w*k);c.height=Math.max(1,h*k);c.getContext('2d').drawImage(s,0,0,c.width,c.height);return{w,h,m:c.toDataURL('image/jpeg',.68).split(',')[1]}},u=URL.createObjectURL(x.f);
  try{return await Promise.race([pause(9000).then(()=>({})),/^video/.test(x.t)?new Promise((ok,ko)=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.onerror=ko;v.onloadeddata=()=>{v.currentTime=Math.min(1,v.duration/3||0)};v.onseeked=()=>{try{ok({...dess(v,v.videoWidth,v.videoHeight),v:Math.round(v.duration)||1})}catch(e){ko(e)}};v.src=u;v.load()}):new Promise((ok,ko)=>{const m=new Image;m.onload=()=>{try{ok(dess(m,m.naturalWidth,m.naturalHeight))}catch(e){ko(e)}};m.onerror=ko;m.src=u})])}catch{return{}}finally{setTimeout(()=>URL.revokeObjectURL(u),12000)}}
 const dire={plein:["L'espace photos est plein","Les mariés sont prévenus. Vos photos restent sur votre téléphone : revenez dans quelques heures."],trop:['Quelle générosité','La suite pourra partir dans quelques heures.'],reseau:['Le réseau ne passe pas','Rien n\'est perdu : ce qui est parti est arrivé, le reste attend.'],autre:["L'envoi s'est arrêté","Rien n'est perdu : ce qui est parti est arrivé, le reste attend."]};
-async function lancer(){if(actif)return;actif=true;let arret=null;$('re').hidden=true;try{veilleur=await navigator.wakeLock?.request('screen')}catch{}etat();
+async function lancer(){if(actif)return;actif=true;motVu();let arret=null;$('re').hidden=true;try{veilleur=await navigator.wakeLock?.request('screen')}catch{}etat();
  while(!arret){const L=file.filter(x=>!x.ok&&!x.ko).slice(0,10);if(!L.length)break;const pv=L[0].pv,G=L.filter(x=>x.pv==pv);
   const o=await appel('',{album:'ouvrir',i:I,nom:$('nm').value.trim(),f:G.map(x=>({n:x.f.name,t:x.t,s:x.f.size}))});if(!o.ok){G.forEach(x=>x.ko=1);arret=o.e;break}
   G.forEach((x,k)=>x.u=o.u[k]);const q=[...G],finis=[];
   await Promise.all(Array.from({length:PAR},async()=>{for(let x;x=q.shift();){const[id,m]=await Promise.all([un(x),mini(x)]);if(id){finis.push({x,l:{id,...m}});x.ok=1}else x.ko=1;etat()}}));
   if(finis.length){const n=(crypto.randomUUID?.()||String(Math.random())+Date.now()).replace(/[^a-z0-9]/g,'').slice(0,20).padEnd(8,'0'),r=await appel('',{album:'fini',i:I,n,nom:$('nm').value.trim(),pr:pv?1:0,f:finis.map(y=>y.l)},5);if(r.ok)await neuf(r.lot)}
   if(finis.length<G.length){arret='reseau';file.forEach(x=>{if(!x.ok)x.ko=1})}}
- actif=false;try{veilleur?.release()}catch{}etat(arret&&(dire[arret]||dire.autre))}
+ actif=false;try{veilleur?.release()}catch{}etat(arret&&(dire[arret]||dire.autre));motVu();if(file.some(x=>x.ok))motPart()}
 async function neuf(id){if(LOTS.some(l=>l[0]==id))return;const o=await lire();if(!o.ok)return;const N=o.lots.filter(l=>!LOTS.some(k=>k[0]==l[0]));LOTS=[...N,...LOTS];rendus+=N.length;for(const l of [...N].reverse()){const c=await lire({lot:l[0]});if(!c.ok)continue;const av=PH.length,E=c.f.map(f=>carte(f,l,c.nom));PH=[...PH.slice(av),...PH.slice(0,av)];$('gal').prepend(...E)}compter()}
 ouvrir();
 }
