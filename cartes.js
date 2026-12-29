@@ -25,7 +25,7 @@ const PLANS=(G=>{const W=400,D=[.929,49.65015],e=s=>String(s).replace(/[&<>"]/g,
  lire=b=>{try{const x=JSON.parse(b.dataset.lg);x.tr=String(x.tr||'').split('.').filter(Boolean).map(s=>s.split('_')).map(([u,v])=>[.7+parseInt(u,36)/1e5,49.55+parseInt(v,36)/1e5]);return x}catch{return null}};
  // remplit la zone z pour le bouton b : « dom » le domaine, « tous » les logements, sinon le logement du bouton
  function remplir(z,b){const R=b.getRootNode(),ou=R.head||R,k=b.dataset.plan;if(!R.querySelector('style[data-ct]')){const s=document.createElement('style');s.dataset.ct='';s.textContent=STYLE;ou.append(s)}
-  if(k=='dom'){z.innerHTML=paris()+'<p class="ctd">À environ 2 h 15 de Paris en voiture, selon la circulation</p>'+bts("Ouvrir l'itinéraire avec","Domaine de la Hêtraie, 402 rue de l'Église, 76760 Ectot-l'Auber",D);return}
+  if(k=='dom'){z.innerHTML=paris()+`<p class="ctd">À environ ${e(window.LIEU?.par||'2 h 15')} de Paris en voiture, selon la circulation</p>`+bts("Ouvrir l'itinéraire avec",`Domaine de la Hêtraie, ${window.LIEU?.a1||"402 rue de l'Église"}, ${window.LIEU?.a2||"76760 Ectot-l'Auber"}`,D);return}
   const zone=b.closest('[data-lgs]')||R,L=[...zone.querySelectorAll('[data-lg]')].map(lire).filter(Boolean);
   if(k=='tous'){z.innerHTML=log(L)+'<p class="ctd">Chaque numéro est un logement de la liste</p>';return}
   const i=[...zone.querySelectorAll('[data-lg]')].indexOf(b),x=L[i];z.innerHTML=log(L,i)+`<p class="ctd">${e(x.mn)} min en voiture jusqu'au domaine, ${e(String(x.km).replace('.',','))}&nbsp;km</p>`+bts('Aller au logement avec',x.a,x.ll)}

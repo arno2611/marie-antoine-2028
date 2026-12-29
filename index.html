@@ -184,7 +184,7 @@ h1{font-size:clamp(38px,min(13vw,7.2svh),84px)}.titre .pour{margin-bottom:10px}}
 footer{text-align:center;padding-bottom:clamp(150px,18vw,230px)!important}
 footer .arch{max-width:min(330px,72vw);margin:0 auto clamp(44px,6vw,72px)}#fph .im{background-image:url(couple-3.jpg)}
 footer .mono{color:var(--sa)}footer .mono .lgo{height:clamp(96px,13vw,150px);margin:clamp(44px,6vw,72px) auto 0}
-footer h2{font-size:clamp(36px,5vw,64px);margin:0 0 16px}
+footer .cop{font-size:14px;margin:clamp(40px,5vw,60px) 0 0;opacity:.75}footer h2{font-size:clamp(36px,5vw,64px);margin:0 0 16px}
 </style>
 <style>
 .fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,7vw,110px);align-items:start}.fq>div:first-child{position:sticky;top:120px}
@@ -198,7 +198,7 @@ footer h2{font-size:clamp(36px,5vw,64px);margin:0 0 16px}
 </style>
 <section class="b" id="faq"><div class="fq"><div><h2 class="rv" data-k="fq">Vos questions</h2></div><div><div id="faqs" class="fqs"></div><div id="qp"></div></div></div></section>
 <section class="b" id="reponse"><div id="carton"></div></section>
-<footer class="b"><div><figure class="arch" id="fph"><div class="im" data-p="p10" role="img" aria-label="Antoine et Marie, souriants, assis au pied de grands rochers"></div></figure><h2 data-k="at">À très vite</h2><p class="cap" id="pied"></p><div class="mono"><svg class="lgo" viewBox="0 0 1507 1561" aria-hidden="true"><use href="#mono-am"/></svg></div></div></footer>
+<footer class="b"><div><figure class="arch" id="fph"><div class="im" data-p="p10" role="img" aria-label="Antoine et Marie, souriants, assis au pied de grands rochers"></div></figure><h2 data-k="at">À très vite</h2><p class="cap" id="pied"></p><div class="mono"><svg class="lgo" viewBox="0 0 1507 1561" aria-hidden="true"><use href="#mono-am"/></svg></div><p class="cop">© 2026 Antoine Godard</p></div></footer>
 </main>
 
 
@@ -326,7 +326,7 @@ ERR.indisponible=ERR.erreur;ERR.refus=ERR.incomplet;
 const numero=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return'e-'+[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 // installe l'invitation reçue du service, avec la dernière réponse connue du foyer
 const adapter=(d,av)=>{d.p=G.pid.map((id,i)=>{const k=av.pid.indexOf(id),x=k<0?null:d.p[k];if(!x)return{v:null,m:[...G.pm[i]]};const m=(x.m||[]).filter(y=>G.pm[i].includes(y));if(!G.a[i]){delete x.acc;delete x.accn;delete x.rga}if(!G.k[i]){delete x.age;delete x.ke}if(!G.pj[i])delete x.j;return{...x,m:m.length?m:[...G.pm[i]],v:x.v&&!m.length?null:x.v}});if(d.l=='dom'&&G.r!=av.r)d.l='';if(!G.r||G.r!=av.r)delete d.ch;delete d._n;return d};
-function poser(j,o){const av=G&&G.id==j?G:null;let maj=0;G=foyerDe(j,o.inv.p,o.inv.r,o.inv.s,o.inv.g);G.fq=hr(o.inv.fq);G.ip=hr(o.inv.ip);G.bq=o.inv.et;G.ch=hr(o.inv.ch);G.sx=hr(o.inv.sx);G.qs=o.inv.qs;LIM=/^\d{4}-\d\d-\d\d$/.test(o.inv.lim)?o.inv.lim:LIM;FERME=o.inv.clos!=null?(o.inv.clos?1:0):jourP()>LIM?1:0;G.brut=o;delete S.r[j];chg[j]=0;const rc=o.rep?.recu||'';if(D[j]&&B[j]!=null&&B[j]!==rc){delete D[j];delete B[j];edit[j]=0;ecrire('am-d-'+j,null);vieux[j]=1}if(av&&av.s!=G.s&&D[j]){adapter(D[j],av);maj=1}
+function poser(j,o){const av=G&&G.id==j?G:null;let maj=0;G=foyerDe(j,o.inv.p,o.inv.r,o.inv.s,o.inv.g);lieuP(o.inv);G.fq=hr(o.inv.fq);G.ip=hr(o.inv.ip);G.bq=o.inv.et;G.ch=hr(o.inv.ch);G.sx=hr(o.inv.sx);G.qs=o.inv.qs;LIM=/^\d{4}-\d\d-\d\d$/.test(o.inv.lim)?o.inv.lim:LIM;FERME=o.inv.clos!=null?(o.inv.clos?1:0):jourP()>LIM?1:0;G.brut=o;delete S.r[j];chg[j]=0;const rc=o.rep?.recu||'';if(D[j]&&B[j]!=null&&B[j]!==rc){delete D[j];delete B[j];edit[j]=0;ecrire('am-d-'+j,null);vieux[j]=1}if(av&&av.s!=G.s&&D[j]){adapter(D[j],av);maj=1}
  const br=lire('am-d-'+j);if(!D[j]&&br?.d&&br.s==G.s&&br.d.p?.length==G.n.length){if(br.b==null||br.b===rc){D[j]=br.d;B[j]=br.b??null}else{ecrire('am-d-'+j,null);vieux[j]=1}}
  if(o.rep?.r){const x=duFil(o.rep.r);if(x.aRevoir||o.rep.s!=o.inv.s){chg[j]=1;D[j]??=x.d}else S.r[j]={...x.d,le:o.rep.le,cm:o.rep.cm?1:0};if(D[j]&&!chg[j])edit[j]=1}if(maj)chg[j]=1;if(FERME){delete D[j];delete B[j];edit[j]=0;chg[j]=0;vieux[j]=0;ecrire('am-d-'+j,null);if(o.rep?.r&&!S.r[j]){const x=duFil(o.rep.r);if(x.d)S.r[j]={...x.d,le:o.rep.le,cm:o.rep.cm?1:0}}}if(D[j]&&B[j]==null)B[j]=rc;if(!S.r[j])vieux[j]=0}
 const IPX=[];
@@ -362,6 +362,11 @@ document.querySelectorAll('.rv').forEach(e=>{if(e.innerHTML)rv(e,e.innerHTML);io
 document.querySelectorAll('.arch,[data-n],#jj').forEach(e=>io?.observe(e));
 nav.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$(a.hash.slice(1)).scrollIntoView({behavior:RM?'auto':'smooth'})};
 
+const LIEU0={a1:"402 rue de l'Église",a2:"76760 Ectot-l'Auber",mer:'35 min',rou:'40 min',par:'2 h 15'},R0=Object.fromEntries(Object.entries(R).map(([k,r])=>[k,r[0]]));window.LIEU=LIEU0;
+const route=t=>{const m=/^(\d+)\s*h\s*(\d*)$/.exec(t);return m?`<span data-n="${m[1]*60+(+m[2]||0)}" data-f="h">${fmt(m[1]*60+(+m[2]||0),'h')}</span>`:`<span data-n="${parseInt(t)}">${parseInt(t)}</span><small>min</small>`};
+function lieuP(i){const d=window.LIEU={...LIEU0,...(i?.dm||{})};for(const k in R0)R[k][0]=i?.nc?.[k]||R0[k];
+ document.querySelectorAll('.chif .nb').forEach((n,j)=>{const t=d[['mer','rou','par'][j]];if((n.dataset.t||LIEU0[['mer','rou','par'][j]])!=t){n.dataset.t=t;n.innerHTML=route(t)}});
+ const a=document.querySelector('#lieu address'),h=esc(d.a1)+'<br>'+esc(d.a2);if(a.innerHTML!=h)a.innerHTML=h;}
 // les textes et les photos changés dans le carnet ; sans changement, ceux de la page restent
 const txP=(k,def)=>{const o=G.sx?.t?.[k];return Array.isArray(o)&&o[0]?String(G.n.length==1&&o[1]||o[0]):def},br=s=>esc(s).replace(/\n/g,'<br>'),PO=new Map;let hPret=Promise.resolve();
 // une photo déjà vue est gardée sur l'appareil : elle s'affiche aussitôt à la visite suivante
@@ -391,7 +396,7 @@ function site(){const n=G.n,dts=dates(G.m,G.pj.some(Boolean));
  {const x=!BQ('lieu');for(const s of ['.deux','.vues','.chif'])$('lieu').querySelector(s).hidden=x;$('lieu').hidden=x&&$('bon').hidden;nav.querySelector('[href="#lieu"]').hidden=$('lieu').hidden;document.querySelector('.jj').hidden=!BQ('rebours')}
  const lh=document.querySelector('.lgs').hidden;$('dintro').textContent=r?lh?'On vous a gardé une place au domaine.':'On vous a gardé une place au domaine. Si vous préférez être ailleurs, on a aussi quelques idées de logements tout près.':(lh?'Le domaine ne peut pas loger tout le monde.':'Le domaine ne peut pas loger tout le monde, mais on a quelques idées de logements aux environs.')+" En juillet, mieux vaut réserver tôt.";{const dm=NUIT()||!!r;$('dormir').hidden=!dm;nav.querySelector('[href="#dormir"]').hidden=!dm}logs(0);
  cle();
- $('pied').textContent=dts+", Ectot-l'Auber";carton()}
+ $('pied').textContent=dts+", "+LIEU.a2.replace(/^\d+\s*/,'');carton()}
 function draft(){if(!D[cur]){B[cur]=lire('am-i-'+cur)?.rep?.recu||'';const d=D[cur]=clone(S.r[cur]||{p:G.n.map((_,i)=>({v:null,m:[...G.pm[i]]})),l:'',al:null,reg:'',mail:'',tel:'',mus:'',mot:''});delete d.le;delete d._n;delete d.cm;if(G.r&&S.r[cur]&&d.p.some(x=>x.v)&&d.l!='dom'&&d.ch==null)d.ch=0;if(d.al==null&&d.reg)d.al=1}const d=D[cur];if(MULTI()&&String(d.mail||'').trim()){if(!AD().some(i=>String(d.p[i]?.ml||'').trim()))d.p[AD()[0]].ml=d.mail;d.mail=''}if(MULTI()&&String(d.tel||'').trim()){if(!AD().some(i=>String(d.p[i]?.tl||'').trim()))d.p[AD()[0]].tl=d.tel;d.tel=''}return rgAnc(d)}
 function cle(){const r=R[G.r];if(!r){$('cle').innerHTML='';return}
  if(FERME){const s=S.r[cur];$('cle').innerHTML=s&&s.l=='dom'&&s.p.some(x=>x.v)?`<div class="cle"><div><p class="cap">Votre chambre</p><h3>${chN()}</h3><p>${chDit()} Les lits seront faits, pensez juste à vos serviettes de toilette.</p>${chX(0)}</div></div>`:'';return}
@@ -514,7 +519,7 @@ cible=e=>e.composedPath().find(x=>x.tagName=='IMG'&&x.closest('.lop'));
 document.addEventListener('click',e=>{const i=cible(e);if(i)ouvrir(i)});
 document.addEventListener('keydown',e=>{if(e.key!='Enter'&&e.key!=' ')return;const i=cible(e);if(i){e.preventDefault();ouvrir(i)}})}
 // les plans d'accès s'ouvrent dans une petite fenêtre ; le dessin (cartes.js) n'est chargé qu'au premier clic sur un bouton data-plan="x"
-let carP;const cartesJS=()=>carP||=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='cartes.js?v=892080da';s.onload=ok;s.onerror=()=>{carP=null;s.remove();ko()};document.head.append(s)});
+let carP;const cartesJS=()=>carP||=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='cartes.js?v=62127d7c';s.onload=ok;s.onerror=()=>{carP=null;s.remove();ko()};document.head.append(s)});
 const fenetre=(b,titre)=>{const R=b.getRootNode();let V=R.querySelector('dialog.plv');
  if(!V){V=document.createElement('dialog');V.className='plv';V.setAttribute('aria-labelledby','plvt');V.innerHTML=`<style>.plv{width:min(680px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:0;border:0;background:#f3f1e9;color:#262b1c;overflow:auto;overscroll-behavior:contain}.plv::backdrop{background:#1b1f14d9}.plv[open]{animation:plvo .32s cubic-bezier(.16,1,.3,1)}@keyframes plvo{from{opacity:0;transform:translateY(14px)}}.plv>div{padding:20px 22px 26px}.plv header{display:flex;justify-content:space-between;align-items:center;gap:16px}.plv h2{font:400 28px/1.15 "Playfair Display",Georgia,serif!important;margin:0!important;color:inherit;font-variant-numeric:lining-nums!important}.plv .plvx{flex:none;width:46px;height:46px;margin-right:-10px;border:0;background:none;color:inherit;cursor:pointer;position:relative;padding:0;min-height:0}.plv .plvx::before,.plv .plvx::after{content:"";position:absolute;left:12px;right:12px;top:22px;height:1.5px;background:currentColor;transform:rotate(45deg)}.plv .plvx::after{transform:rotate(-45deg)}.plv .plvx:focus-visible{outline:2px solid #a88d5c}.plv [data-plz]{margin-top:14px!important;max-width:none!important}.plv .ltp{padding:0 0 4px;max-width:none}.plv .lop{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:18px 0 0!important}.plv .lop img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#e7e5d7;margin:0;grid-column:auto!important}@media(prefers-reduced-motion:reduce){.plv[open]{animation:none}}</style><div><header><h2 id="plvt"></h2><button type="button" class="plvx" aria-label="Fermer"></button></header><div data-plz=""></div></div>`;
   (R.body||R).append(V);V.querySelector('.plvx').onclick=()=>V.close();V.addEventListener('click',e=>{if(e.target==V)V.close()});V.onclose=()=>{document.documentElement.style.overflow='';V.de?.focus?.({preventScroll:true})}}
@@ -523,7 +528,7 @@ const fenetre=(b,titre)=>{const R=b.getRootNode();let V=R.querySelector('dialog.
 document.addEventListener('click',ev=>{const b=ev.composedPath().find(n=>n.dataset?.chv!=null);if(!b)return;const V=fenetre(b,b.dataset.chv),z=V.querySelector('[data-plz]');z.innerHTML=b.parentNode.querySelector('[data-chz]').innerHTML;
  z.querySelectorAll('img[data-ph]').forEach(async m=>{const h=m.dataset.ph;m.removeAttribute('data-ph');const s=await Promise.resolve(window.CHPH?.(h)).catch(()=>'');if(s)m.src=s;else m.remove()})});
 document.addEventListener('click',async ev=>{const b=ev.composedPath().find(n=>n.dataset?.plan);if(!b)return; const k=b.dataset.plan;let lg={};try{lg=JSON.parse(b.dataset.lg||'{}')}catch{}const V=fenetre(b,k=='dom'?'Venir au domaine':k=='tous'?'Les logements':lg.t||'Le logement'),z=V.querySelector('[data-plz]');z.innerHTML='<p>Un instant…</p>';
- try{await cartesJS();if(V.de==b)PLANS.remplir(z,b)}catch{if(V.de==b)z.innerHTML=`<p>Le plan ne s'affiche pas pour l'instant. <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(lg.a||"402 rue de l'Église, 76760 Ectot-l'Auber")}">Ouvrir dans Maps</a></p>`}});
+ try{await cartesJS();if(V.de==b)PLANS.remplir(z,b)}catch{if(V.de==b)z.innerHTML=`<p>Le plan ne s'affiche pas pour l'instant. <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(lg.a||(l=>l.a1?l.a1+', '+l.a2:"402 rue de l'Église, 76760 Ectot-l'Auber")(window.LIEU||{}))}">Ouvrir dans Maps</a></p>`}});
 const BQ=k=>!G.bq||typeof G.bq[k]!='string'||G.bq[k].includes('Q');
 const FQX=[];
 function carton(){const c=$('carton'),seul=G.n.length==1;if(FERME){edit[cur]=0;if(!S.r[cur]){c.innerHTML='<h2>Votre réponse</h2><p class="val">'+FERM(0)+'</p>';return}}
@@ -557,14 +562,14 @@ function carton(){const c=$('carton'),seul=G.n.length==1;if(FERME){edit[cur]=0;i
   else if(o.e=='clos'){FERME=1;delete D[id];delete B[id];edit[id]=0;ecrire('am-d-'+id,null);{const k=lire('am-i-'+id);if(k?.inv){k.inv.clos=1;ecrire('am-i-'+id,k)}}carton();cle();$('reponse').scrollIntoView()}else if(o.e=='recent'){const n=await charger(id);if(n.ok&&cur==id){ecrire('am-i-'+id,{inv:n.inv,rep:n.rep});delete D[id];delete B[id];edit[id]=0;ecrire('am-d-'+id,null);poser(id,n);vieux[id]=S.r[id]?1:0;montrer(0);$('reponse').scrollIntoView()}else{bt.disabled=false;bt.textContent='Renvoyer ma réponse';$('err').textContent=ERR.erreur}}else if(o.e=='change'){const n=await charger(id);if(n.ok&&cur==id){ecrire('am-i-'+id,{inv:n.inv,rep:n.rep});poser(id,n);chg[id]=1;montrer(0);$('reponse').scrollIntoView()}else{bt.disabled=false;bt.textContent='Renvoyer ma réponse';$('err').textContent=ERR.erreur}}else{bt.disabled=false;bt.textContent='Renvoyer ma réponse';$('err').textContent=ERR[o.e]||ERR.reseau}}}
 
 const cop=async(t,b,x)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=x}catch{b.textContent='Copie impossible ici'}setTimeout(()=>b.textContent=o,1800)};
-$('cadr').onclick=e=>cop("Domaine de la Hêtraie, 402 rue de l'Église, 76760 Ectot-l'Auber",e.target,'Adresse copiée');
+$('cadr').onclick=e=>cop(`Domaine de la Hêtraie, ${LIEU.a1}, ${LIEU.a2}`,e.target,'Adresse copiée');
 function menu(){const nom={k7q2:'tout le week-end, avec chambre',p4xd:"samedi et brunch, peut venir avec quelqu'un",d5nb:'samedi sans le brunch',t9mf:'cérémonie seule',h3vz:'avec un enfant'};$('qui').innerHTML=base.filter(g=>nom[g.id]).map(g=>`<option value="${g.id}">${esc(et(g.n))}, ${nom[g.id]}</option>`).join('');$('qui').value=cur}
 let tm=0;const ph=new Image;ph.src='photo-1.jpg';
 const pret=Promise.race([Promise.all([document.fonts?.ready,ph.decode?.().catch(()=>{})]),new Promise(r=>setTimeout(r,2500))]);
 // affiche le site pour le foyer courant ; frais = première fois, on rejoue l'ouverture
 // les quatre temps du site : le questionnaire (''), puis « avant », « pendant » et « après ». Le service en donne les heures (tp), le changement se fait tout seul, même page ouverte
 const phase=()=>{const T=G?.brut?.inv?.tp,n=Date.now();return!Array.isArray(T)||n<T[0]?'':n<T[1]?'avant':n<T[2]?'pendant':'apres'};let phV='',pgP=0;
-const js=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)}),pages=()=>pgP||=Promise.all([js('plan.js?v=b422fe5c'),js('plan2.js?v=b422fe5c'),js('pages.js?v=b422fe5c')]).catch(()=>{pgP=0;throw 0});
+const js=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)}),pages=()=>pgP||=Promise.all([js('plan.js?v=cbd7607a'),js('plan2.js?v=cbd7607a'),js('pages.js?v=cbd7607a')]).catch(()=>{pgP=0;throw 0});
 const ecrit=async(k,t,n)=>{const m=qpMel();if(k=='q'&&!m)return{e:'mail'};try{return await appel(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({question:1,i:cur,n,t,m,...(k=='q'?{}:{k})})},25000)}catch{return{}}};
 async function suitePage(frais){const id=cur,p=phase();try{await pages()}catch{if(cur==id)montrerQ(frais);return}if(cur!=id)return;const o=G.brut,i=o.inv;if(phV!=p)frais=1;phV=p;
  try{PAGES.montrer($('suite'),{i:id,ph:p,inv:{...i,g:hr(i.g||[]),fq:hr(i.fq),ip:hr(i.ip),ch:hr(i.ch),vn:hr(i.vn),sx:hr(i.sx)},rep:o.rep,R,lim:new Date(LIM+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),limISO:LIM,dec:+i.tp[3]||0,arrivee:L=>arrivee(prog(L)),photo:photoS,envoyer:ecrit})}catch(e){console.error(e);$('suite').hidden=true;return montrerQ(frais)}
@@ -589,7 +594,7 @@ let patT=[];function patience(on){const s=$('site');let p=$('patience');patT.for
  if(!p){p=document.createElement('p');p.id='patience';p.setAttribute('role','status');$('hero').querySelector('.stage').append(p)}
  s.classList.add('charge');s.setAttribute('aria-busy','true');p.textContent='';
  patT=[setTimeout(()=>{p.textContent='Votre invitation arrive…';p.classList.add('on')},900),setTimeout(()=>{p.textContent='La connexion est lente, encore un instant…'},9000)]}
-const plusP=o=>['tp','tb','aj','ct','vn','fq','ip','et','ch','qs','g','sx'].map(k=>o.inv?.[k]??0).concat(phase());
+const plusP=o=>['tp','tb','aj','ct','vn','fq','ip','et','dm','nc','ch','qs','g','sx'].map(k=>o.inv?.[k]??0).concat(phase());
 async function ouvrir(j){cur=j;vu=0;const c=lire('am-i-'+j);
  if(c?.inv?.p){poser(j,c);montrer(1);vu=1}else{$('porte').hidden=true;$('site').hidden=false;$('site').classList.remove('in');patience(1)}
  const o=await charger(j);if(cur!=j)return;patience(0);
