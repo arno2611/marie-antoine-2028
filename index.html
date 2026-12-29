@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><script>
+// l'invitation est demandée tout de suite, pendant que la page se met en place
+(()=>{try{const j=new URLSearchParams(location.search).get('i')||'';if(!/^[A-Za-z0-9 -]{8,30}$/.test(j))return;const c=new AbortController;setTimeout(()=>c.abort(),15000);const p=fetch('https://script.google.com/macros/s/AKfycbzFCK6fwQXqgl81625m5vIMh7CiBXizEBdfutESWGfAMBlVLsfLj7Zi0zzha5yeaehT/exec?i='+encodeURIComponent(j.toLowerCase().replace(/[^a-z0-9]/g,''))+'&t='+Date.now(),{signal:c.signal,redirect:'follow'}).then(r=>{if(!r.ok)throw Error('http');return r.json()});p.catch(()=>{});window.AVANCE={j,p}}catch{}})()
+</script>
 <title>Antoine et Marie</title>
 <meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts.css">
@@ -306,7 +310,7 @@ const duFil=r=>{let aRevoir=0;const p=G.pid.map((id,i)=>{const x=r.p?.find(y=>y.
  return{aRevoir,d:{p,l:r.l=='dom'&&!G.r?'':r.l||'',al:r.al??null,reg:(r.p||[]).some(y=>y&&(y.rg||y.rga))?'':r.reg||'',mail:r.mail||'',tel:r.tel||'',mus:r.mus||'',mot:r.mot||''}}};
 const att=ms=>new Promise(r=>setTimeout(r,ms));
 async function appel(url,opt,ms){const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal,redirect:'follow'});if(!r.ok)throw Error('http');return await r.json()}finally{clearTimeout(t)}}
-async function charger(j){let e='reseau';for(let i=0;i<3;i++){try{const o=await appel(API+'?i='+encodeURIComponent(j)+'&t='+Date.now(),{},15000);if(o.ok||o.e=='inconnu')return o;e=o.e||'erreur'}catch{e='reseau'}if(i<2)await att(900*(i+1))}return{ok:false,e}}
+async function charger(j){let e='reseau';for(let i=0;i<3;i++){try{const a=window.AVANCE;window.AVANCE=null;const o=a&&!i&&a.j.toLowerCase().replace(/[^a-z0-9]/g,'')==j?await a.p:await appel(API+'?i='+encodeURIComponent(j)+'&t='+Date.now(),{},15000);if(o.ok||o.e=='inconnu')return o;e=o.e||'erreur'}catch{e='reseau'}if(i<2)await att(900*(i+1))}return{ok:false,e}}
 // envoi : trois essais, toujours avec le même numéro d'envoi, pour ne jamais enregistrer deux fois la même réponse
 async function poster(corps){let e='reseau';for(let i=0;i<3;i++){if(navigator.onLine===false)return{ok:false,e:'horsligne'};try{const o=await appel(API,{method:'POST',body:JSON.stringify(corps),keepalive:!i},25000);if(o.ok)return o;e=o.e||'erreur';if(e!='erreur'&&e!='indisponible')break}catch{e='reseau'}if(i<2)await att(1500*(i+1))}return{ok:false,e}}
 // second temps : les mails partent une fois la confirmation affichée. La phrase sur le mail s'ajoute quand le service dit qu'il est parti
