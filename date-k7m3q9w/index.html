@@ -70,6 +70,7 @@ h1,h2{font:400 1em/1.1 var(--ti);font-feature-settings:"lnum";letter-spacing:-.0
 #mot{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:max-content;max-width:calc(100% - 32px);background:var(--nu);color:var(--iv);padding:12px 20px;border-radius:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s}
 #mot.on{opacity:1}
 #da:focus-visible,#mu:focus-visible{outline:0}
+@container (max-width:699px){.mus>#da{padding-top:66px}}
 #so{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--go);cursor:pointer;display:grid;place-items:center}
 #so svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}#so[aria-pressed=false] .on{display:none}#so[aria-pressed=true] .off{display:none}
 .bar[hidden]{display:none!important}.bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:center;padding:10px 14px;background:#fff;border-top:1px solid #262b1c22;font-size:16px}
@@ -97,7 +98,7 @@ h1,h2{font:400 1em/1.1 var(--ti);font-feature-settings:"lnum";letter-spacing:-.0
  <h2 id="bj"></h2>
  <p>On vous a préparé une petite histoire. Elle se regarde avec notre chanson.</p>
  <button class="bt pl" id="ec1">Écouter notre chanson</button>
- <p class="ti"><span id="tn">Sarà perché ti amo, version saxophone</span><br>par <span id="ta">Daniele Vitale</span>, extrait <a target="_blank" rel="noopener" href="https://music.apple.com/fr/album/sar%C3%A0-perch%C3%A9-ti-amo-sax-version/1696315688?i=1696315689">sur Apple Music</a></p>
+ <p class="ti"><span id="tn">Sarà perché ti amo, violon et saxophone</span><br>par <span id="ta">Petar Markoski et Enzo Buonaurio</span>, extrait <a target="_blank" rel="noopener" href="https://music.apple.com/fr/album/sara-perche-ti-amo-feat-enzo-buonaurio-sax-violin-sax/1816502683?i=1816502685">sur Apple Music</a></p>
  <button class="sa" id="ec0">Continuer sans le son</button>
 </section>
 <section class="v" id="hi" aria-label="Notre histoire" inert>
@@ -110,7 +111,7 @@ h1,h2{font:400 1em/1.1 var(--ti);font-feature-settings:"lnum";letter-spacing:-.0
  <div class="bas"><p id="aussi" class="f" style="--d:2.2s"></p>
  <button class="bt f" id="ag" style="--d:2.5s">Ajouter à mon agenda</button></div>
 </section>
-<div id="cr"><button id="so" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><span><span id="tc">Sarà perché ti amo</span><br><a target="_blank" rel="noopener" href="https://music.apple.com/fr/album/sar%C3%A0-perch%C3%A9-ti-amo-sax-version/1696315688?i=1696315689">sur Apple Music</a></span></div>
+<div id="cr"><button id="so" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><span><span id="tc">Sarà perché ti amo</span><br><a target="_blank" rel="noopener" href="https://music.apple.com/fr/album/sara-perche-ti-amo-feat-enzo-buonaurio-sax-violin-sax/1816502683?i=1816502685">sur Apple Music</a></span></div>
 <p id="mot" role="status"></p>
 </main>
 <nav hidden class="bar" aria-label="Réglages">
@@ -201,9 +202,9 @@ function image(now){requestAnimationFrame(image);if(!gl||document.hidden)return;
  if(!B[2])B.set([.5,.5,1,1],0);if(!B[6])B.set([.5,.5,1,1],4);
  gl.uniform2f(U.res,cv.width,cv.height);gl.uniform1f(U.t,t);gl.uniform1f(U.deb,vie?doux((now-t0)/2600):1);
  gl.uniform1f(U.ouv,ouvert&&vie?Math.min(1,file(tO,vO,now)/2300):0);gl.uniform4fv(U.uv,A);gl.uniform4fv(U.pl,B);gl.uniform2fv(U.et,C);gl.uniform1f(U.cal,cal);gl.uniform1f(U.fin,ouvert==2?(vie?doux((file(tO,vO,now)-500)/2600):1):0);gl.drawArrays(gl.TRIANGLES,0,3)}
-const CHANSON=/^\d{5,12}$/.test(new URLSearchParams(location.search).get('c')||'')?+new URLSearchParams(location.search).get('c'):1696315689,son=new Audio;son.preload='auto';let cherchee=0;
-function trouve(){if(cherchee)return;cherchee=1;fetch('https://itunes.apple.com/lookup?country=FR&id='+CHANSON,{credentials:'omit',referrerPolicy:'no-referrer'}).then(x=>x.json()).then(o=>{const z=o.results?.[0],u=z?.previewUrl;if(z&&CHANSON!=1696315689){$('tn').textContent=z.trackName;$('ta').textContent=z.artistName;$('tc').textContent=z.trackName.replace(/\s*[([-].*$/,'')||z.trackName;if(/^https:\/\/[\w.-]+\.apple\.com\//.test(z.trackViewUrl))document.querySelectorAll('#mu .ti a,#cr a').forEach(a=>a.href=z.trackViewUrl)}if(/^https:\/\/[\w.-]+\.apple\.com\//.test(u||''))son.src=u}).catch(()=>{cherchee=0})}
-const credit=o=>{$('cr').classList.toggle('on',o);$('so').setAttribute('aria-pressed',!son.muted)};
+const CHANSON=/^\d{5,12}$/.test(new URLSearchParams(location.search).get('c')||'')?+new URLSearchParams(location.search).get('c'):1816502685,son=new Audio;son.preload='auto';son.loop=true;let cherchee=0;
+function trouve(){if(cherchee)return;cherchee=1;fetch('https://itunes.apple.com/lookup?country=FR&id='+CHANSON,{credentials:'omit',referrerPolicy:'no-referrer'}).then(x=>x.json()).then(o=>{const z=o.results?.[0],u=z?.previewUrl;if(z&&CHANSON!=1816502685){$('tn').textContent=z.trackName;$('ta').textContent=z.artistName;$('tc').textContent=z.trackName.replace(/\s*[([-].*$/,'')||z.trackName;if(/^https:\/\/[\w.-]+\.apple\.com\//.test(z.trackViewUrl))document.querySelectorAll('#mu .ti a,#cr a').forEach(a=>a.href=z.trackViewUrl)}if(/^https:\/\/[\w.-]+\.apple\.com\//.test(u||''))son.src=u}).catch(()=>{cherchee=0})}
+const credit=o=>{$('cr').classList.toggle('on',o);ec.classList.toggle('mus',o);$('so').setAttribute('aria-pressed',!son.muted)};
 son.onplaying=()=>credit(true);son.onended=son.onerror=()=>credit(false);
 function silence(){son.pause();credit(false)}
 $('so').onclick=()=>{son.muted=!son.muted;credit(true)};
@@ -215,11 +216,11 @@ trouve();
 const er=$('er');let mt;const mot=x=>{const m=$('mot');m.textContent=x;m.classList.add('on');clearTimeout(mt);mt=setTimeout(()=>m.classList.remove('on'),4200)};
 function dit(m,L=[]){er.textContent=m;for(const i of['pr','no'])$(i).setAttribute('aria-invalid',L.includes(i))}
 const VUES=['en','mu','hi','da'],montre=i=>{VUES.forEach(k=>$(k).inert=k!=i)};
-const HISTOIRE=g=>[[['On a quelque chose à vous raconter.'],'a',3600],
- [['Un jour, deux chemins se sont croisés.','Ils ne se sont plus quittés.'],'n',4700],
- [['Vous nous connaissez, peut-être depuis toujours.','Vous comptez dans notre vie.'],'m',4800],
- [['On a une grande nouvelle.','On voulait la partager avec vous.'],'p',4300],
- [['On se marie.'],'',2800]];
+const HISTOIRE=g=>[[['On a quelque chose à vous raconter.'],'a',4200],
+ [['Un jour, deux chemins se sont croisés.','Ils ne se sont plus quittés.'],'n',5400],
+ [['Vous nous connaissez, peut-être depuis toujours.','Vous comptez dans notre vie.'],'m',5600],
+ [['On a une grande nouvelle.','On voulait la partager avec vous.'],'p',5000],
+ [['On se marie.'],'',3200]];
 let H=[],et=-1,mh,g0;
 function ferme(){clearTimeout(mh);silence();ouvert=0;ombre('');montre('en');$('da').classList.remove('la');$('ph').className='';$('pr').value=$('no').value='';dit('');$('mot').classList.remove('on')}
 function ouvre(g){dit('');g0=g;trouve();document.activeElement?.blur();$('bj').textContent='Bonjour '+g[0]+'.';montre('mu');$('mu').focus({preventScroll:true});if(!g[1])mot('Essai : le nom de famille de '+g[0]+' manque dans le carnet, seul son prénom a été vérifié.')}
