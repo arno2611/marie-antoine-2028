@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les versions à écouter</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f1e9">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light only}*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#f3f1e9;color:#262b1c;font:400 17px/1.45 "Jost",Arial,sans-serif;padding:40px 20px 60px}
+main{max-width:620px;margin:auto}
+h1{font:300 clamp(34px,8vw,50px)/1.1 "Playfair",Georgia,serif;letter-spacing:-.015em;margin-bottom:10px}
+h2{font:400 25px/1.2 "Playfair",Georgia,serif;font-variation-settings:"opsz" 90;margin:40px 0 6px}
+p{color:#555a41}
+li{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:center;padding:14px 0;list-style:none}ul{padding:0}
+li b{font-weight:400;display:block}li span{color:#555a41;font-size:16px}
+.j{width:52px;height:52px;border-radius:50%;border:0;background:#262b1c;color:#f3f1e9;cursor:pointer;display:grid;place-items:center}
+.j svg{width:18px;height:18px;fill:currentColor}.j .s{display:none}.j[aria-pressed=true] .s{display:block}.j[aria-pressed=true] .p{display:none}
+.l{grid-column:2;display:flex;flex-wrap:wrap;gap:0 20px}.l a{color:#262b1c;padding:8px 0;text-underline-offset:5px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid #a88d5c;outline-offset:3px}
+</style></head><body><main>
+<h1>Les versions à écouter</h1>
+<p>Touchez une version pour l'écouter. « Voir avec l'histoire » l'ouvre avec les images.</p>
+<div id="z"><p style="margin-top:30px">Recherche en cours.</p></div>
+</main><script>
+{
+const son=new Audio,z=document.getElementById('z'),vus=new Set;let en=null;
+const G=[['Au saxophone',['sara perche ti amo sax','sara perche ti amo saxophone','sara perche ti amo sassofono'],/sax|sassof/i],['Au piano',['sara perche ti amo piano'],/piano/i],['En douceur, sans paroles',['sara perche ti amo instrumental','sara perche ti amo acoustic','sara perche ti amo violin','sara perche ti amo guitar','sara perche ti amo lounge'],/instrument|acoust|acust|violin|cello|guitar|chitarra|lounge|jazz|bossa|orchestr|strings/i]];
+const ok=u=>/^https:\/\/[\w.-]+\.apple\.com\//.test(u||'');
+const cherche=q=>fetch('https://itunes.apple.com/search?'+new URLSearchParams({term:q,country:'FR',media:'music',entity:'song',limit:'40'}),{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(o=>o.results||[]).catch(()=>[]);
+const net=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const arret=()=>{son.pause();en?.setAttribute('aria-pressed','false');en=null};
+son.onended=arret;
+const el=(t,p={},...e)=>{const x=Object.assign(document.createElement(t),p);x.append(...e);return x};
+(async()=>{const R=[];for(const[t,Q,f]of G){const L=(await Promise.all(Q.map(cherche))).flat().filter(x=>ok(x.previewUrl)&&/sara.{0,3}perche.{0,3}ti.{0,3}amo/.test(net(x.trackName))&&(f.test(x.trackName)||f.test(x.artistName)||f.test(x.collectionName||''))&&!/karaoke|made famous|in the style/i.test(x.trackName+x.collectionName)&&!vus.has(x.trackId)&&!vus.has(net(x.artistName+x.trackName))&&vus.add(x.trackId)&&vus.add(net(x.artistName+x.trackName))).slice(0,14);if(L.length)R.push([t,L])}
+ z.replaceChildren();if(!R.length){z.append(el('p',{textContent:'La recherche n\'a rien donné. Rechargez la page dans un instant.'}));return}
+ for(const[t,L]of R){const u=el('ul');for(const x of L){const b=el('button',{className:'j',innerHTML:'<svg class="p" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg><svg class="s" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'});b.setAttribute('aria-label','Écouter '+x.trackName+', '+x.artistName);b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{const m=en==b;arret();if(m)return;en=b;b.setAttribute('aria-pressed','true');son.src=x.previewUrl;son.play().catch(arret)};
+  u.append(el('li',{},b,el('div',{},el('b',{textContent:x.trackName}),el('span',{textContent:x.artistName})),el('div',{className:'l'},el('a',{href:'./?c='+x.trackId,textContent:'Voir avec l\'histoire'}),...(ok(x.trackViewUrl)?[el('a',{href:x.trackViewUrl,target:'_blank',rel:'noopener',textContent:'Sur Apple Music'})]:[]))))}
+  z.append(el('h2',{textContent:t}),u)}})()
+}
+</script></body></html>
