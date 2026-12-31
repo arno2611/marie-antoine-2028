@@ -599,8 +599,8 @@ const pret=Promise.race([Promise.all([document.fonts?.ready,ph.decode?.().catch(
 // affiche le site pour le foyer courant ; frais = première fois, on rejoue l'ouverture
 // les quatre temps du site : le questionnaire (''), puis « avant », « pendant » et « après ». Le service en donne les heures (tp), le changement se fait tout seul, même page ouverte
 const phase=()=>{const T=G?.brut?.inv?.tp,n=Date.now();return!Array.isArray(T)||n<T[0]?'':n<T[1]?'avant':n<T[2]?'pendant':'apres'};let phV='',pgP=0;
-const js=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)}),pages=()=>pgP||=Promise.all([js('plan.js?v=16a0acdd'),js('plan2.js?v=16a0acdd'),js('pages.js?v=16a0acdd')]).catch(()=>{pgP=0;throw 0});
-const ecrit=async(k,t,n,w)=>{const m=qpMel();if(k=='q'&&!m)return{e:'mail'};try{return await appel(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({question:1,i:cur,n,t,m,...(k=='q'?{}:{k}),...(w?{w}:{})})},25000)}catch{return{}}};
+const js=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)}),pages=()=>pgP||=Promise.all([js('plan.js?v=13984d7c'),js('plan2.js?v=13984d7c'),js('pages.js?v=13984d7c')]).catch(()=>{pgP=0;throw 0});
+const ecrit=async(k,t,n,w)=>{const m=qpMel();if(k=='q'&&!m)return{e:'mail'};try{const o=await appel(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({question:1,i:cur,n,t,m,...(k=='q'?{}:{k}),...(w?{w}:{})})},25000);if(o.ok&&k=='d'&&G?.brut?.inv)G.brut.inv.dd=[...(G.brut.inv.dd||[]),...w.map(x=>[x[0],x[1],0])];return o}catch{return{}}};
 async function suitePage(frais){const id=cur,p=phase();try{await pages()}catch{if(cur==id)montrerQ(frais);return}if(cur!=id)return;const o=G.brut,i=o.inv;if(phV!=p)frais=1;phV=p;
  try{PAGES.montrer($('suite'),{i:id,ph:p,inv:{...i,g:hr(i.g||[]),fq:hr(i.fq),ip:hr(i.ip),ch:hr(i.ch),vn:hr(i.vn),sx:hr(i.sx)},rep:o.rep,R,lim:new Date(LIM+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),limISO:LIM,dec:+i.tp[3]||0,arrivee:L=>arrivee(prog(L)),photo:photoS,envoyer:ecrit})}catch(e){console.error(e);$('suite').hidden=true;return montrerQ(frais)}
  $('porte').hidden=true;$('site').hidden=true;$('suite').hidden=false;if(frais)window.scrollTo(0,0)}
@@ -646,7 +646,7 @@ let patT=[];function patience(on){const s=$('site');let p=$('patience');patT.for
  s.classList.add('charge');s.setAttribute('aria-busy','true');p.textContent='';
  patT=[setTimeout(()=>{p.textContent='Votre invitation arrive…';p.classList.add('on')},900),setTimeout(()=>{p.textContent='La connexion est lente, encore un instant…'},9000)]}
 const slT=(d,cb)=>{const N=G.n.filter((n,i)=>G.pl?.[i]&&d.p[i]?.v&&d.p[i].acc===1&&!d.p[i].dac);return!N.length||!G.r||!cb?'':G.n.length==1?"Une chambre est prévue pour toi, mais on n'a pas encore de lit pour la personne qui t'accompagne. On cherche une solution et on te tient au courant.":"Une chambre est prévue pour vous, mais on n'a pas encore de lit pour la personne qui accompagne "+esc(et(N))+'. On cherche une solution et on vous tient au courant.'};
-const plusP=o=>['tp','tb','aj','ct','rl','moi','vn','fq','ip','et','dm','nc','ch','qs','g','sx','lt'].map(k=>o.inv?.[k]??0).concat(phase(),(o.inv?.p||[]).map(x=>x.pl?1:0));
+const plusP=o=>['tp','tb','aj','ct','rl','moi','dd','vn','fq','ip','et','dm','nc','ch','qs','g','sx','lt'].map(k=>o.inv?.[k]??0).concat(phase(),(o.inv?.p||[]).map(x=>x.pl?1:0));
 async function ouvrir(j){cur=j;vu=0;const c=lire('am-i-'+j);
  if(c?.inv?.p){poser(j,c);montrer(1);vu=1}else{$('porte').hidden=true;$('site').hidden=false;$('site').classList.remove('in');patience(1)}
  const o=await charger(j);if(cur!=j)return;patience(0);
