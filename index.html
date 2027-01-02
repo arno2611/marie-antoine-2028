@@ -603,7 +603,7 @@ const js=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src
 const ecrit=async(k,t,n,w)=>{const m=qpMel();if(k=='q'&&!m)return{e:'mail'};try{const o=await appel(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({question:1,i:cur,n,t,m,...(k=='q'?{}:{k}),...(w?{w}:{})})},25000);if(o.ok&&k=='d'&&G?.brut?.inv)G.brut.inv.dd=[...(G.brut.inv.dd||[]),...w.map(x=>[x[0],x[1],0])];return o}catch{return{}}};
 async function suitePage(frais){const id=cur,p=phase();try{await pages()}catch{if(cur==id)montrerQ(frais);return}if(cur!=id)return;const o=G.brut,i=o.inv;if(phV!=p)frais=1;phV=p;
  try{PAGES.montrer($('suite'),{i:id,ph:p,inv:{...i,g:hr(i.g||[]),fq:hr(i.fq),ip:hr(i.ip),ch:hr(i.ch),vn:hr(i.vn),sx:hr(i.sx)},rep:o.rep,R,lim:new Date(LIM+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),limISO:LIM,dec:+i.tp[3]||0,arrivee:L=>arrivee(prog(L)),photo:photoS,envoyer:ecrit,relire})}catch(e){console.error(e);$('suite').hidden=true;return montrerQ(frais)}
- $('porte').hidden=true;$('site').hidden=true;$('suite').hidden=false;if(frais)window.scrollTo(0,0)}
+ $('porte').hidden=true;$('site').hidden=true;$('suite').hidden=false;{const v=(o.rep?.r?.p||[]).filter(x=>x.v).length;document.body.dataset.seul=v==1||!v&&G.n.length==1?1:0}if(frais)window.scrollTo(0,0)}
 // relit le service sans rien faire bouger à l'écran : à l'heure d'un changement de page, et au retour sur le site (au plus une fois par minute)
 let relu=0;async function relire(){const j=cur;relu=Date.now();const o=await charger(j);if(cur!=j||!o.ok||envoi||!G?.brut)return;const a=JSON.stringify([plusP(G.brut),G.brut.rep?.recu]);ecrire('am-i-'+j,{inv:o.inv,rep:o.rep});poser(j,o);if(phV!=phase()||a!=JSON.stringify([plusP(o),o.rep?.recu]))montrer(0)}
 setInterval(()=>{if(!G?.brut||document.hidden||envoi||!$('porte').hidden)return;const p=phase();if(p&&p!=phV)relire();else if(p)window.PAGES?.minute()},30000);
@@ -630,7 +630,7 @@ function litQ(){const q=G?.brut?.inv?.lt,id=cur;if(!q?.id||!q.t){if(ltV?.open&&!
   z.querySelector('[data-env]').onclick=e=>{const pq=$('ltp').value.trim(),l=z.querySelector('[name=ltd]:checked')?.value,er=z.querySelector('.er'),g=z.querySelector('[name=ltg]:checked')?.value,ou=dodo||g==='0',m=pq.length<2?(tu?'Dis-nous pourquoi, en quelques mots.':'Dites-nous pourquoi, en quelques mots.'):!dodo&&g==null?(tu?'Dis-nous si tu gardes ta chambre.':'Dites-nous si vous gardez votre chambre.'):ou&&!l?(tu?'Dis-nous où tu dormiras.':'Dites-nous où vous dormirez.'):'';if(m){er.textContent=m;er.hidden=false;(pq.length<2?$('ltp'):z.querySelector(!dodo&&g==null?'[name=ltg]':'[name=ltd]')).focus();return}envoie(0,{pq,...(ou&&l?{l}:{}),...(dodo?{}:{g:+g})},e.currentTarget)}};
  document.documentElement.style.overflow='hidden';ltV.showModal();T.focus({preventScroll:true})}
 function montrer(frais){setTimeout(litQ,vu?250:900);if(phase())return suitePage(frais);$('suite').hidden=true;phV='';montrerQ(frais)}
-function montrerQ(frais){$('porte').hidden=true;$('site').hidden=false;tuStop();site();if(DEMO)menu();tutoyer();if(!frais)return;const id=cur;
+function montrerQ(frais){$('porte').hidden=true;$('site').hidden=false;tuStop();site();if(DEMO)menu();tutoyer();document.body.dataset.seul=G.n.length==1?1:0;if(!frais)return;const id=cur;
  clearTimeout(tm);$('site').classList.remove('in');window.scrollTo(0,0);FX.forEach(f=>f.s=null);onS();
  pret.then(()=>hPret).then(()=>{clearTimeout(tm);tm=setTimeout(()=>cur==id&&$('site').classList.add('in'),1000)})}
 function go(id){cur=id;G=base.find(g=>g.id==id);montrer(1)}
@@ -659,4 +659,4 @@ const start=d=>{if(DEMO){if(d?.D){D=d.D;edit=d.edit||{}}$('demo').hidden=false;c
  let j='';try{j=new URLSearchParams(location.search).get('i')||''}catch{}if(!j){const x=location.hash.slice(1);if(/^[A-Za-z0-9-]{8,30}$/.test(x)&&!$(x))j=x}
  j=net(j);j?ouvrir(j):porte('vide')};
 h?.ready?h.ready(start):start(h?.data);
-}</script></body></html>
+}</script><script src="/ecran.js?v=1" defer></script></body></html>
