@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><script>
-// sans code d'invitation, l'adresse du site ouvre la page de la date ; avec un code, rien ne change
-if(/(^|\.)marie-antoine-2028\.fr$/.test(location.hostname)&&!new URLSearchParams(location.search).get('i')&&!/^#[A-Za-z0-9-]{8,30}$/.test(location.hash)){document.documentElement.style.display='none';location.replace('/date/')}
 // l'invitation est demandée tout de suite, pendant que la page se met en place
 (()=>{try{const j=new URLSearchParams(location.search).get('i')||'';if(!/^[A-Za-z0-9 -]{8,30}$/.test(j))return;const c=new AbortController;setTimeout(()=>c.abort(),15000);const p=fetch('https://script.google.com/macros/s/AKfycbzFCK6fwQXqgl81625m5vIMh7CiBXizEBdfutESWGfAMBlVLsfLj7Zi0zzha5yeaehT/exec?i='+encodeURIComponent(j.toLowerCase().replace(/[^a-z0-9]/g,''))+'&t='+Date.now(),{signal:c.signal,redirect:'follow'}).then(r=>{if(!r.ok)throw Error('http');return r.json()});p.catch(()=>{});window.AVANCE={j,p}}catch{}})()
 </script>
