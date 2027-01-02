@@ -6,7 +6,7 @@ if(/(^|\.)marie-antoine-2028\.fr$/.test(location.hostname)&&!new URLSearchParams
 // l'invitation est demandée tout de suite, pendant que la page se met en place
 (()=>{try{const j=new URLSearchParams(location.search).get('i')||'';if(!/^[A-Za-z0-9 -]{8,30}$/.test(j))return;const c=new AbortController;setTimeout(()=>c.abort(),15000);const p=fetch('https://script.google.com/macros/s/AKfycbzFCK6fwQXqgl81625m5vIMh7CiBXizEBdfutESWGfAMBlVLsfLj7Zi0zzha5yeaehT/exec?i='+encodeURIComponent(j.toLowerCase().replace(/[^a-z0-9]/g,''))+'&t='+Date.now(),{signal:c.signal,redirect:'follow'}).then(r=>{if(!r.ok)throw Error('http');return r.json()});p.catch(()=>{});window.AVANCE={j,p}}catch{}})()
 </script>
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Le mariage"><title>Antoine et Marie</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Mariage Antoine et Marie"><title>Antoine et Marie</title>
 <meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts.css">
 <style>
