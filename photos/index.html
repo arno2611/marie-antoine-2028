@@ -78,7 +78,7 @@ dialog{border:0;padding:0;color:var(--nu)}#dp{width:min(520px,100vw);max-width:n
 <p class="cop">© 2026 Antoine Godard</p>
 <button class="bt ca" id="flo" type="button">Ajouter mes photos</button><p id="ds" role="status" hidden></p>
 <dialog id="dp" aria-labelledby="dpt"><div class="in"><div class="hd"><h2 id="dpt">Ajouter des photos</h2><button class="lien" id="dpf" type="button">Fermer</button></div>
-<div id="qui" hidden><label for="nm">Votre prénom</label><input id="nm" type="text" autocomplete="given-name" maxlength="40"></div>
+<div id="qui" hidden><label for="nm">Votre prénom</label><input id="nm" type="text" autocomplete="off" maxlength="40"></div>
 <div id="suivi" hidden><p id="sg" role="status"></p><div class="fil"><i id="sb"></i></div><p id="sp"></p><button class="bt" id="re" type="button" style="margin-top:16px" hidden>Réessayer</button><button class="lien" id="fin" type="button" hidden>Les voir dans l'album</button></div>
 <div class="choix"><label class="cs" id="ptl"><input class="co2" id="pt" type="checkbox" checked><span>Les montrer aussi aux autres invités</span></label><button class="bt" id="ch" type="button">Choisir dans mes photos</button><button class="bt l" id="di" type="button" hidden>Prendre une photo</button><p id="hp" hidden></p></div>
 <button class="lien" id="mo1" type="button">Laisser seulement un petit mot</button>
@@ -109,7 +109,7 @@ async function ouvrir(){
 function accueil(o,net){M=o;tu=o.seul;document.documentElement.classList.toggle('sa',!!o.maries);$('code').hidden=true;
  $('h').textContent=o.maries?'Notre album':d('Tes photos, nos souvenirs','Vos photos, nos souvenirs');
  $('s').textContent=o.maries?(o.place?`Il reste ${o.place.libre==null?'toute la place voulue':octets(o.place.libre)+' sur '+octets(o.place.total)} dans votre Google Drive.`:''):d('Dépose ici tout ce que tu as, les floues aussi.','Déposez ici tout ce que vous avez, les floues aussi.');
- const aj=o.maries?'Ajouter des photos':'Ajouter mes photos';$('aj').textContent=$('flo').textContent=aj;$('aj').hidden=false;$('qui').hidden=!o.tables;if(o.tables&&!$('nm').value)$('nm').value=garde.lit('am-prenom');
+ const aj=o.maries?'Ajouter des photos':'Ajouter mes photos';$('aj').textContent=$('flo').textContent=aj;$('aj').hidden=false;$('qui').hidden=!o.tables;
  $('mo1').hidden=!!o.maries||!$('mot').hidden;$('ptl').hidden=!!o.maries;$('ml').textContent=d('Un petit mot pour nous, si tu veux','Un petit mot pour nous, si vous voulez');$('mo').placeholder='Nous seuls le lirons';if(!$('mo').value)$('mo').value=garde.lit('am-mot');motVu();
  if(!$('di').hidden){$('hp').hidden=false;$('hp').textContent=d("Prise d'ici, la photo part directement chez nous et ne reste pas dans ton téléphone.","Prise d'ici, la photo part directement chez nous et ne reste pas dans votre téléphone.")}
  if(o.F){for(const k in o.mi||{})if(!MIN.has(k)){MIN.set(k,url64(o.mi[k]));bd('readwrite',s=>s.put(o.mi[k],k))}recevoir(o.F);if(net){delete o.mi;try{const t=JSON.stringify({i:I,o});if(t.length<2e6)garde.met('am-album',t)}catch{}menage()}}}
@@ -251,7 +251,7 @@ $('me').onclick=motPart;
 // ---------- l'envoi : chaque fichier part droit dans le Google Drive des mariés, par morceaux, et reprend où il en était si le réseau coupe
 const EXT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',heic:'image/heic',heif:'image/heif',webp:'image/webp',gif:'image/gif',mp4:'video/mp4',mov:'video/quicktime',m4v:'video/x-m4v',webm:'video/webm','3gp':'video/3gpp'};
 const type=f=>/^(image|video)\//.test(f.type)?f.type.split(';')[0]:EXT[f.name.split('.').pop().toLowerCase()]||'';
-const prenomOk=()=>{if(M.tables){const p=$('nm').value.trim();if(!p){$('nm').focus();$('nm').placeholder='Pour savoir qui remercier';return}garde.met('am-prenom',p)}return true};
+const prenomOk=()=>{if(M.tables){const p=$('nm').value.trim();if(!p){$('nm').focus();$('nm').placeholder='Pour savoir qui remercier';return}}return true};
 $('ch').onclick=()=>prenomOk()&&$('fi').click();
 // l'appareil photo du téléphone, en direct ; sur iPhone il filme aussi
 const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform);
